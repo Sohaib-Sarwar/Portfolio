@@ -50,7 +50,7 @@ html.has-custom-cursor * {
   height: 48px;
   margin: -8px 0 0 -8px;
   border-color: var(--accent);
-  background: rgba(0, 204, 102, 0.06);
+  background: rgba(41, 151, 255, 0.06);
   mix-blend-mode: normal;
 }
 

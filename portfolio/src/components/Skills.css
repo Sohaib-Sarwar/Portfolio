@@ -66,7 +66,7 @@
 .skills__hero-accent {
   font-family: var(--font-serif);
   font-style: italic;
-  background: linear-gradient(135deg, #ff6b6b, #ee5a24, #f368e0, #a55eea);
+  background: linear-gradient(90deg, #2997ff, #7a5cff, #c86dd7);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -206,14 +206,14 @@
 }
 
 .skills__ribbon--back {
-  background: #881111;
+  background: #1c1c1e;
   transform: rotate(-3deg);
   margin-bottom: -30px;
   z-index: 1;
 }
 
 .skills__ribbon--front {
-  background: linear-gradient(135deg, #cc2222, #dd3333);
+  background: linear-gradient(90deg, #0a84ff, #5e5ce6);
   transform: rotate(-3deg);
   z-index: 2;
 }

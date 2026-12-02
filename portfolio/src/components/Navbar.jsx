@@ -78,7 +78,7 @@ export default function Navbar() {
               <span className="navbar__dot" />
               <div className="navbar__descriptor-text">
                 <span className="navbar__descriptor-top">SOFTWARE ENGINEER</span>
-                <span className="navbar__descriptor-bottom">POLYGLOT DEVELOPER</span>
+                <span className="navbar__descriptor-bottom">AI &amp; FULL-STACK</span>
               </div>
             </div>
           </div>

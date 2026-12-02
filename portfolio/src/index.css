@@ -1,29 +1,31 @@
 /* Fonts are loaded from index.html (preconnect + stylesheet) to avoid a render-blocking @import chain */
 
 :root {
+  /* Apple-inspired dark: true black canvas, graphite tiles, SF type, system blue */
   --bg-primary: #000000;
-  --bg-secondary: #0a0a0a;
-  --bg-card: #050505;
-  --bg-card-hover: #0a0a0a;
-  --text-primary: #ffffff;
-  --text-secondary: #a3a3a3;
-  --text-muted: #7c7c7c;
-  --accent-green: #00cc66;
-  --accent-green-dim: rgba(0, 204, 102, 0.15);
-  --accent-blue: #5f8dff;
-  --accent-blue-dim: rgba(95, 141, 255, 0.15);
-  /* Primary accent used by newer components (same green as before) */
-  --accent: var(--accent-green);
-  --accent-dim: var(--accent-green-dim);
-  --accent-border: rgba(0, 204, 102, 0.35);
+  --bg-secondary: #0b0b0c;
+  --bg-tile: #161617;
+  --bg-card: #111112;
+  --bg-card-hover: #19191a;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-muted: #86868b;
+  --accent-green: #30d158;
+  --accent-green-dim: rgba(48, 209, 88, 0.14);
+  --accent-blue: #2997ff;
+  --accent-blue-dim: rgba(41, 151, 255, 0.14);
+  --accent: var(--accent-blue);
+  --accent-dim: var(--accent-blue-dim);
+  --accent-border: rgba(41, 151, 255, 0.4);
   --border: rgba(255, 255, 255, 0.08);
-  --border-light: rgba(255, 255, 255, 0.12);
-  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
-  --font-hero: 'Bebas Neue', 'Arial Black', sans-serif;
-  --font-serif: 'Playfair Display', 'Georgia', serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-  --max-width: 1400px;
+  --border-light: rgba(255, 255, 255, 0.14);
+  --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --font-primary: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-hero: var(--font-display);
+  --font-serif: var(--font-display);
+  --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+  --max-width: 1200px;
   --section-padding: 120px;
   --nav-height: 64px;
 }
@@ -52,7 +54,8 @@ body {
   font-family: var(--font-primary);
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   overflow-x: hidden;
   overflow-x: clip;
   min-height: 100vh;
@@ -77,7 +80,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #222;
+  background: #333;
   border-radius: 3px;
 }
 

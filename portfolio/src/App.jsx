@@ -9,6 +9,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import CustomCursor from './components/CustomCursor'
 import './App.css'
+import './apple.css'
 
 /* Scroll-driven section reveal: a light fade-up (cheap on mobile GPUs) */
 function SectionReveal({ children }) {

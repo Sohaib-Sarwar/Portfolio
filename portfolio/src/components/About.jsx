@@ -480,7 +480,7 @@ export default function About() {
             animate={isInView ? { opacity: 1, y: 0, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            <ParticleCanvas color={[0, 204, 102]} count={30} connectDist={100} />
+            <ParticleCanvas color={[41, 151, 255]} count={30} connectDist={100} />
             <div className="about__tl-top">
               <div className="about__bio-label">
                 <span className="about__bio-label-dot" />
@@ -488,7 +488,7 @@ export default function About() {
               </div>
               <p className="about__bio-text">
                 <span className="about__bio-highlight">Software Engineer</span> at{' '}
-                <span className="about__bio-accent">99 Technologies</span> — building production‑grade polyglot apps with React, Node &amp; GCP.
+                <span className="about__bio-accent">99 Technologies</span> — building production apps with Python, React, Node &amp; Django, and LLM products on Google Gemini.
               </p>
             </div>
             <div className="about__tl-mid">

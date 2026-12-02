@@ -111,7 +111,7 @@ export default function Hero() {
           >
             <LayersOutlinedIcon sx={{ fontSize: 20, color: 'var(--accent-blue)' }} />
             <div className="hero__badge-text">
-              <span className="hero__badge-main">POLYGLOT DEVELOPER,</span>
+              <span className="hero__badge-main">AI &amp; FULL-STACK,</span>
               <span className="hero__badge-sub">&amp; SOFTWARE ENGINEER</span>
             </div>
           </motion.div>
