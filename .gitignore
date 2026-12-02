@@ -15,3 +15,7 @@ dist/
 
 # Vercel
 .vercel
+
+# Private application files (contain phone number)
+*.pdf
+Zindigi_Application_Email.md
