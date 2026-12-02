@@ -19,3 +19,6 @@ dist/
 # Private application files (contain phone number)
 *.pdf
 Zindigi_Application_Email.md
+
+# Resume workspace (private: contains contact details)
+Resume/
