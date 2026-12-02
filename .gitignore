@@ -1,5 +1,6 @@
 # Private working docs (contain personal contact details) — never publish
 Context.md
+/CLAUDE.md
 *.tex
 
 # Root npm stubs (the app lives in portfolio/)
