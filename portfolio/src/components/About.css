@@ -367,7 +367,7 @@
 }
 
 .about__profile-name {
-  font-family: var(--font-display);
+  font-family: 'Playfair Display', serif;
   font-size: 0.95rem;
   font-weight: 700;
   font-style: italic;

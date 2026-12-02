@@ -1,73 +1,11 @@
-/* Apple-inspired dark overrides, loaded after every component stylesheet.
-   The section CSS was written for condensed display type (Bebas) and serif italics;
-   these rules retune it for SF Pro / Inter: heavy weight, tight tracking, no italics. */
-
-/* Giant display titles */
-.hero__name,
-.about__mega-title,
-.extras__mega-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
-}
-
-.hero__name {
-  font-size: clamp(4.5rem, 15vw, 12.5rem);
-}
-
-.about__mega-title,
-.extras__mega-title {
-  font-size: clamp(3.5rem, 11vw, 9rem);
-}
-
-.skills__hero-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-/* Serif italics become clean display type; accents get the blue-to-violet gradient */
-.hero__tagline-italic,
-.about__hero-italic,
-.extras__hero-sub,
-.footer__tagline,
-.about__br-quote {
-  font-family: var(--font-display);
-  font-style: normal;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-
-.hero__tagline-italic,
-.about__hero-italic {
-  background: linear-gradient(90deg, #2997ff, #7a5cff, #c86dd7);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.experience__accent,
-.experience__company,
-.extras__accent,
-.skills__hero-accent {
-  font-family: var(--font-display);
-  font-style: normal;
-  letter-spacing: -0.025em;
-}
-
-/* Eyebrow labels: SF Text, quieter tracking */
-.section-label,
-.hero__tagline-small,
-.about__hero-label {
-  font-family: var(--font-primary);
-  letter-spacing: 0.12em;
-  font-weight: 600;
-}
-
-/* Pills and buttons: Apple's fully rounded capsules */
-.hero__cta,
-.skills__pill,
-.navbar__cta {
-  border-radius: 980px;
+/* Front section (hero + navbar) keeps the original green and blue accents;
+   the rest of the site uses the dark theme tokens from index.css. */
+.hero,
+.navbar,
+.mobile-menu {
+  --accent: #00cc66;
+  --accent-dim: rgba(0, 204, 102, 0.15);
+  --accent-border: rgba(0, 204, 102, 0.35);
+  --accent-blue: #5f8dff;
+  --accent-blue-dim: rgba(95, 141, 255, 0.15);
 }

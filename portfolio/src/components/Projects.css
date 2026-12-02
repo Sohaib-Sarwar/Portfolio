@@ -1,36 +1,84 @@
 /* ===== Projects: Apple-style dark tiles ===== */
 
 .projects {
+  position: relative;
   padding: var(--section-padding) 0;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-/* --- Section heading --- */
+/* --- Ambient light behind the glass --- */
+.pj-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pj-ambient__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.32;
+}
+
+.pj-ambient__orb--blue {
+  width: 620px;
+  height: 620px;
+  top: 12%;
+  left: -12%;
+  background: #0a84ff;
+}
+
+.pj-ambient__orb--violet {
+  width: 560px;
+  height: 560px;
+  top: 38%;
+  right: -14%;
+  background: #7a5cff;
+}
+
+.pj-ambient__orb--teal {
+  width: 520px;
+  height: 520px;
+  bottom: 6%;
+  left: 18%;
+  background: #00b3a4;
+  opacity: 0.22;
+}
+
+/* --- Section heading: original mega-title style --- */
 .pj-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  max-width: 760px;
-  margin: 0 auto 88px;
-}
-
-.pj-eyebrow {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 10px;
+  gap: 10px;
+  margin: 0 auto 96px;
 }
 
 .pj-head__title {
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6.5vw, 5rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  font-family: var(--font-hero);
+  font-size: clamp(5rem, 16vw, 14rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 0.9;
   color: var(--text-primary);
 }
 
-.pj-head__sub {
+.pj-head__label {
   margin-top: 18px;
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  line-height: 1.45;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: var(--text-muted);
+}
+
+.pj-head__italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
   color: var(--text-secondary);
 }
 
@@ -61,6 +109,54 @@
   color: var(--text-muted);
 }
 
+/* --- Liquid-glass material (Apple, dark) ---
+   Translucent fill + backdrop blur/saturation, a bright specular top edge,
+   a faint lower rim, and a soft drop shadow for depth. */
+.pj-feature,
+.pj-tile,
+.pj-rows {
+  position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 45%, rgba(255, 255, 255, 0.045) 100%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.04),
+    0 24px 60px -24px rgba(0, 0, 0, 0.75);
+  transition: border-color 0.4s var(--ease-apple), box-shadow 0.4s var(--ease-apple), transform 0.4s var(--ease-apple);
+}
+
+/* Specular sheen across the top of each pane */
+.pj-feature::before,
+.pj-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 60% at 20% 0%, rgba(255, 255, 255, 0.10), transparent 55%);
+  pointer-events: none;
+}
+
+.pj-feature:hover,
+.pj-tile:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 32px 70px -26px rgba(0, 0, 0, 0.85);
+}
+
+/* No backdrop-filter support: fall back to solid graphite */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pj-feature,
+  .pj-tile,
+  .pj-rows {
+    background: #161617;
+  }
+}
+
 /* --- Shared bits --- */
 .pj-badges {
   display: flex;
@@ -75,7 +171,9 @@
   gap: 6px;
   padding: 4px 11px;
   border-radius: 980px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-secondary);
@@ -84,6 +182,7 @@
 .pj-badge--live {
   color: #30d158;
   background: rgba(48, 209, 88, 0.12);
+  border-color: rgba(48, 209, 88, 0.25);
 }
 
 .pj-badge__dot {
@@ -145,6 +244,8 @@
   padding: 14px 16px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .pj-metric__value {
@@ -204,7 +305,6 @@
   gap: 48px;
   padding: 28px;
   border-radius: 28px;
-  background: var(--bg-tile);
   overflow: hidden;
 }
 
@@ -216,8 +316,10 @@
   display: block;
   border-radius: 18px;
   overflow: hidden;
+  position: relative;
+  z-index: 1;
   background: #000;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 0 6px rgba(255, 255, 255, 0.04), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
 }
 
 .pj-feature__media img {
@@ -233,6 +335,8 @@
 }
 
 .pj-feature__body {
+  position: relative;
+  z-index: 1;
   padding: 8px 12px 8px 0;
 }
 
@@ -252,7 +356,6 @@
   flex-direction: column;
   padding: 40px;
   border-radius: 28px;
-  background: var(--bg-tile);
 }
 
 .pj-tile .pj-links {
@@ -264,7 +367,6 @@
 .pj-rows {
   list-style: none;
   border-radius: 28px;
-  background: var(--bg-tile);
   padding: 8px 32px;
 }
 
@@ -315,6 +417,10 @@
 }
 
 .pj-more__link {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -356,6 +462,11 @@
 @media (max-width: 768px) {
   .pj-head {
     margin-bottom: 56px;
+  }
+  .pj-ambient__orb {
+    filter: blur(90px);
+    width: 360px;
+    height: 360px;
   }
   .pj-group + .pj-group {
     margin-top: 80px;

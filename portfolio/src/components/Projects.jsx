@@ -153,15 +153,17 @@ function RowItem({ project }) {
 export default function Projects() {
   return (
     <section id="projects" className="projects" aria-labelledby="projects-title">
+      {/* Soft colour fields behind the glass, so the blur has something to refract */}
+      <div className="pj-ambient" aria-hidden="true">
+        <span className="pj-ambient__orb pj-ambient__orb--blue" />
+        <span className="pj-ambient__orb pj-ambient__orb--violet" />
+        <span className="pj-ambient__orb pj-ambient__orb--teal" />
+      </div>
       <div className="container">
         <motion.header className="pj-head" {...reveal}>
-          <p className="pj-eyebrow">Work</p>
-          <h2 id="projects-title" className="pj-head__title">
-            Selected work.
-          </h2>
-          <p className="pj-head__sub">
-            Shipped for clients. Built in the open. Every product links to its live site and source.
-          </p>
+          <h2 id="projects-title" className="pj-head__title">MY WORK</h2>
+          <span className="pj-head__label">SHIPPED FOR CLIENTS &middot; BUILT IN THE OPEN</span>
+          <span className="pj-head__italic">selected work.</span>
         </motion.header>
 
         {workGroups.map((group) => {
