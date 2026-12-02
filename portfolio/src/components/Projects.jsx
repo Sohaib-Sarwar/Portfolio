@@ -4,6 +4,7 @@ import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { projects, workGroups, personalInfo } from '../data/portfolio';
+import { techIcons, invertedIcons } from '../data/techIcons';
 import './Projects.css';
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -80,7 +81,49 @@ function Status({ project }) {
   );
 }
 
-const Stack = ({ stack }) => <p className="pj-stack">{stack.join(' · ')}</p>;
+/* Product logo (or a monogram for NDA client work) beside the title */
+function Brand({ project }) {
+  return (
+    <div className="pj-brand">
+      {project.logo ? (
+        <img className="pj-brand__logo" src={project.logo} alt={`${project.title} logo`} width="56" height="56" loading="lazy" />
+      ) : (
+        project.monogram && <span className="pj-brand__mono" aria-hidden="true">{project.monogram}</span>
+      )}
+      <div>
+        <h4 className="pj-title">{project.title}</h4>
+        <p className="pj-tagline">{project.tagline}</p>
+      </div>
+    </div>
+  );
+}
+
+/* Tech chips with logos, as on the original cards */
+function Stack({ stack }) {
+  return (
+    <ul className="work-card__tech pj-tech" aria-label="Tech stack">
+      {stack.map((name) => {
+        const src = techIcons[name];
+        return (
+          <li key={name} className="work-tag">
+            {src && (
+              <img
+                src={src}
+                alt=""
+                width="14"
+                height="14"
+                loading="lazy"
+                decoding="async"
+                className={`work-tag__icon${invertedIcons.has(name) ? ' work-tag__icon--invert' : ''}`}
+              />
+            )}
+            {name}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 /* Large tile: product screenshot beside the copy, alternating sides */
 function FeatureCard({ project, flip }) {
@@ -98,8 +141,7 @@ function FeatureCard({ project, flip }) {
       </a>
       <div className="pj-feature__body">
         <Status project={project} />
-        <h4 className="pj-title">{project.title}</h4>
-        <p className="pj-tagline">{project.tagline}</p>
+        <Brand project={project} />
         <p className="pj-summary">{project.summary}</p>
         <Metrics metrics={project.metrics} />
         <Stack stack={project.stack} />
@@ -115,8 +157,7 @@ function TileCard({ project }) {
   return (
     <motion.article className="pj-tile" {...reveal}>
       <Status project={project} />
-      <h4 className="pj-title">{project.title}</h4>
-      <p className="pj-tagline">{project.tagline}</p>
+      <Brand project={project} />
       {client && (
         <p className="pj-client">
           {client.url ? (

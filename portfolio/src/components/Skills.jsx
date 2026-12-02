@@ -26,19 +26,14 @@ const skillIconMap = {
   'HTML5': `${DEVICON}/html5/html5-original.svg`,
   'CSS3': `${DEVICON}/css3/css3-original.svg`,
   'C/C++': `${DEVICON}/cplusplus/cplusplus-original.svg`,
-  'PostgreSQL': `${DEVICON}/postgresql/postgresql-original.svg`,
-  'Supabase': `${DEVICON}/supabase/supabase-original.svg`,
-  'Gemini API': `${DEVICON}/google/google-original.svg`,
-  'TensorFlow': `${DEVICON}/tensorflow/tensorflow-original.svg`,
-  'Pandas': `${DEVICON}/pandas/pandas-original.svg`,
-  'Electron': `${DEVICON}/electron/electron-original.svg`,
-  'Django': `${DEVICON}/django/django-plain.svg`,
+  'GraphQL': `${DEVICON}/graphql/graphql-plain.svg`,
   'Linux': `${DEVICON}/linux/linux-original.svg`,
   'Nginx': `${DEVICON}/nginx/nginx-original.svg`,
   'Vercel': `${DEVICON}/vercel/vercel-original.svg`,
+  'Chart.js': `${DEVICON}/javascript/javascript-original.svg`,
 };
 
-const invertIcons = ['Express.js', 'Flask', 'GitHub', 'Vercel', 'Django', 'Pandas'];
+const invertIcons = ['Express.js', 'Flask', 'GitHub', 'Vercel'];
 
 const ribbonWords = [
   'CAPTIVATING', 'USER-FRIENDLY', 'ADAPTIVE', 'FLUID',

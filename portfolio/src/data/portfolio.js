@@ -2,6 +2,10 @@ import whyslyImg from '../assets/projects/whysly.webp';
 import fintraxaImg from '../assets/projects/fintraxa.webp';
 import psxImg from '../assets/projects/psx-mufap.webp';
 import thryvenaImg from '../assets/projects/thryvena.webp';
+import whyslyLogo from '../assets/logos/whysly.webp';
+import fintraxaLogo from '../assets/logos/fintraxa.webp';
+import psxLogo from '../assets/logos/psx-mufap.svg';
+import thryvenaLogo from '../assets/logos/thryvena.svg';
 
 // Single source of truth for site content.
 // Text wrapped in **double asterisks** renders bold (see components/RichText.jsx).
@@ -152,9 +156,8 @@ export const skillsList = [
   'JavaScript', 'TypeScript', 'React.js', 'Node.js', 'Express.js',
   'Python', 'Flask', 'FastAPI', 'MongoDB', 'MySQL',
   'Docker', 'Google Cloud', 'Git', 'GitHub', 'Vite',
-  'Material-UI', 'HTML5', 'CSS3', 'C/C++', 'PostgreSQL',
-  'Supabase', 'Gemini API', 'TensorFlow', 'Pandas', 'Electron',
-  'Linux', 'Nginx', 'Vercel', 'Django',
+  'Material-UI', 'HTML5', 'CSS3', 'C/C++', 'GraphQL',
+  'Linux', 'Nginx', 'Vercel', 'Chart.js',
 ];
 
 // Project groups, in display order. `layout` picks the card style in Projects.jsx.
@@ -187,6 +190,7 @@ export const workGroups = [
 export const projects = [
   {
     id: 'whysly',
+    logo: whyslyLogo,
     group: 'featured',
     title: 'Whysly',
     tagline: 'AI meeting assistant for Windows',
@@ -209,6 +213,7 @@ export const projects = [
   },
   {
     id: 'fintraxa',
+    logo: fintraxaLogo,
     group: 'featured',
     title: 'Fintraxa',
     tagline: "AI money copilot for Pakistan's retail investors",
@@ -230,6 +235,7 @@ export const projects = [
   },
   {
     id: 'psx-mufap',
+    logo: psxLogo,
     group: 'featured',
     title: 'PSX–MUFAP Microservice',
     tagline: 'Pakistan Finance Data API',
@@ -251,6 +257,7 @@ export const projects = [
   },
   {
     id: 'thryvena',
+    logo: thryvenaLogo,
     group: 'featured',
     title: 'Thryvena',
     tagline: 'Final Year Project · AI-enabled autism support',
@@ -269,6 +276,7 @@ export const projects = [
   },
   {
     id: 'ez-oms',
+    monogram: 'EZ',
     group: 'client',
     title: 'EZ OMS',
     tagline: 'Order management and CRM',
@@ -286,6 +294,7 @@ export const projects = [
   },
   {
     id: 'greenloop',
+    monogram: 'GL',
     group: 'client',
     title: 'Greenloop',
     tagline: 'Recycling operations and invoicing',
