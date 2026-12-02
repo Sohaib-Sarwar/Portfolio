@@ -4,7 +4,8 @@ import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import BusinessCenterOutlinedIcon from '@mui/icons-material/BusinessCenterOutlined';
 import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
-import { experience, volunteering } from '../data/portfolio';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import { experience, volunteering, careerHighlight } from '../data/portfolio';
 import RichText from './RichText';
 import './Experience.css';
 
@@ -50,6 +51,10 @@ export default function Experience() {
             <br />
             Brings <span className="experience__accent">Ideas to Life</span>
           </h2>
+          <p className="experience__highlight">
+            <TrendingUpIcon sx={{ fontSize: 16 }} />
+            <span><RichText text={careerHighlight} /></span>
+          </p>
         </motion.div>
       </div>
 

@@ -29,11 +29,13 @@ export const personalInfo = {
   resume: 'https://drive.google.com/file/d/1DwgG2PXgfY46R5xKqMwTE8Lnv0sw0_iL/view',
   resumeDownload: 'https://drive.google.com/uc?export=download&id=1DwgG2PXgfY46R5xKqMwTE8Lnv0sw0_iL',
   summary:
-    'Software Engineer at 99 Technologies shipping production software for US clients, owning the full lifecycle (design, full-stack development, QA, deployment, launch) on 2 live platforms serving 9+ US business locations. Builds grounded LLM products in fintech and multilingual speech: Fintraxa and Whysly. Final-year Software Engineering student at NUST SEECS.',
+    'Software Engineer with 1.5+ years at 99 Technologies shipping production software for US clients, owning the full lifecycle (design, full-stack development, QA, deployment, launch) on 2 live platforms serving 9+ US business locations. Builds grounded LLM products in fintech and multilingual speech: Fintraxa and Whysly. Final-year Software Engineering student at NUST SEECS.',
   tagline: 'I ENGINEER AND BUILD SYSTEMS THAT',
   taglineHighlight: 'deliver real impact.',
   philosophy: 'Code you can trust.',
 };
+
+export const careerHighlight = '**1.5+ years** shipping production software for US clients.';
 
 export const experience = [
   {

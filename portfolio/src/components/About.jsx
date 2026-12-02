@@ -605,7 +605,7 @@ export default function About() {
             </div>
             <div className="about__br-row">
               <div className="about__br-stat">
-                <span className="about__br-stat-num">2+</span>
+                <span className="about__br-stat-num">1.5+</span>
                 <span className="about__br-stat-label">Years</span>
               </div>
               <div className="about__br-stat">
