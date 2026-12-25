@@ -16,23 +16,17 @@
     <meta property="og:description" content="Software Engineer at 99 Technologies shipping production software for US clients across Node.js, React and Django." />
     <meta name="twitter:card" content="summary" />
 
-    <!-- Fonts: preconnect + non-chained stylesheet (only the weights the site uses) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Fonts used in the first screen; the @font-face rules are in src/index.css -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,700&family=Space+Grotesk:wght@500;600;700&display=swap"
-    />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXoo9Wlhyw.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFkD-vYSZviVYUb_rj3ij__anPXDTnogkk7.woff2" />
+    <noscript>
+      <style>[style*="opacity:0"] { opacity: 1 !important; transform: none !important; }</style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <p style="padding: 24px; font-family: sans-serif; color: #fff; background: #000;">
-        Muhammad Sohaib Sarwar, Software Engineer. Enable JavaScript to view this portfolio, or email
-        <a href="mailto:msarwar.bese23seecs@seecs.edu.pk" style="color: #2997ff;">msarwar.bese23seecs@seecs.edu.pk</a>.
-      </p>
-    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

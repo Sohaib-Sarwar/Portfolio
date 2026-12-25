@@ -10,26 +10,21 @@
   padding: calc(var(--nav-height) + 24px) 0 140px;
 }
 
-/* Opening reveal overlays - split from center */
-.hero__reveal-overlay {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  background: var(--bg-primary);
-  z-index: 50;
-  pointer-events: none;
+/* Entrance: everything is painted in the first frame and settles into place.
+   Nothing starts hidden, so the page is readable the moment it arrives. */
+@keyframes hero-settle {
+  from { transform: translateY(var(--from, 24px)); }
 }
 
-.hero__reveal-left {
-  left: 0;
-  transform-origin: left center;
+.hero__name,
+.hero__tagline,
+.hero__ctas {
+  animation: hero-settle 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-.hero__reveal-right {
-  right: 0;
-  transform-origin: right center;
-}
+.hero__name { --from: 36px; }
+.hero__tagline { --from: 28px; }
+.hero__ctas { --from: 20px; }
 
 .hero__content {
   position: static;
@@ -330,5 +325,19 @@
   .hero__tagline-dim {
     font-size: 0.7rem;
     letter-spacing: 2px;
+  }
+}
+
+/* Very short phones: keep the buttons clear of the badges */
+@media (max-width: 380px) and (max-height: 640px) {
+  .hero {
+    padding-top: var(--nav-height);
+  }
+  .hero__tagline {
+    margin-top: 12px;
+    gap: 4px;
+  }
+  .hero__ctas {
+    margin-top: 16px;
   }
 }
