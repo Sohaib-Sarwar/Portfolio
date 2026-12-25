@@ -31,6 +31,7 @@ export const techIcons = {
   Vite: icon('vitejs/vitejs-original'),
   'Framer Motion': icon('framermotion/framermotion-original'),
   'Chart.js': icon('chartjs/chartjs-original'),
+  'three.js': icon('threejs/threejs-original'),
 
   // Backend
   'Node.js': icon('nodejs/nodejs-original'),
@@ -71,6 +72,8 @@ export const techIcons = {
 
   // QA
   pytest: icon('pytest/pytest-original'),
+  Vitest: icon('vitest/vitest-original'),
+  Playwright: icon('playwright/playwright-original'),
   Postman: icon('postman/postman-original'),
 };
 
@@ -81,6 +84,7 @@ export const invertedIcons = new Set([
   'Flask',
   'Flask 3',
   'Next.js',
+  'three.js',
   'Vercel',
   'Railway',
   'Django',

@@ -1,7 +1,9 @@
+import pobboImg from '../assets/projects/pobbo-and-pals.webp';
 import whyslyImg from '../assets/projects/whysly.webp';
 import fintraxaImg from '../assets/projects/fintraxa.webp';
 import psxImg from '../assets/projects/psx-mufap.webp';
 import thryvenaImg from '../assets/projects/thryvena.webp';
+import pobboLogo from '../assets/logos/pobbo-and-pals.svg';
 import whyslyLogo from '../assets/logos/whysly.webp';
 import fintraxaLogo from '../assets/logos/fintraxa.webp';
 import psxLogo from '../assets/logos/psx-mufap.svg';
@@ -104,7 +106,7 @@ export const skillGroups = [
     label: 'Frontend',
     items: [
       'React 19', 'Next.js', 'React Native (learning via FYP)', 'Context API', 'Zustand',
-      'TanStack Query', 'MUI', 'Bootstrap 5', 'PWA / Service Workers',
+      'TanStack Query', 'MUI', 'Bootstrap 5', 'PWA / Service Workers', 'three.js', 'Web Workers',
     ],
   },
   {
@@ -132,7 +134,7 @@ export const skillGroups = [
     label: 'QA',
     items: [
       'Unit testing', 'Integration testing', 'Regression testing', 'Black-box and white-box testing',
-      'TDD', 'pytest', 'Postman', 'Code review',
+      'TDD', 'pytest', 'Vitest', 'Playwright', 'Postman', 'Code review',
     ],
   },
   {
@@ -146,7 +148,7 @@ export const skillGroups = [
     label: 'AI',
     items: [
       'Google Gemini API', 'RAG over computed facts', 'Structured output (JSON schema)', 'Grounding checks',
-      'Multilingual NLP (Urdu, Hindi)', 'Vision extraction', 'TensorFlow / Keras', 'Agentic workflows (in progress)',
+      'Multilingual NLP (Urdu, Hindi)', 'Vision extraction', 'On-device speech AI', 'TensorFlow / Keras', 'Agentic workflows (in progress)',
     ],
   },
 ];
@@ -157,7 +159,8 @@ export const skillsList = [
   'Python', 'Flask', 'FastAPI', 'MongoDB', 'MySQL',
   'Docker', 'Google Cloud', 'Git', 'GitHub', 'Vite',
   'Material-UI', 'HTML5', 'CSS3', 'C/C++', 'GraphQL',
-  'Linux', 'Nginx', 'Vercel', 'Chart.js',
+  'Linux', 'Nginx', 'Vercel', 'Chart.js', 'three.js',
+  'Web Workers', 'Vitest', 'Playwright', 'On-device speech AI',
 ];
 
 // Project groups, in display order. `layout` picks the card style in Projects.jsx.
@@ -188,6 +191,29 @@ export const workGroups = [
 // Copy rules: one tagline, one summary sentence, three metrics, a short stack.
 // Detail lives in the README behind each Source link.
 export const projects = [
+  {
+    id: 'pobbo-and-pals',
+    logo: pobboLogo,
+    group: 'featured',
+    title: 'Pobbo & Pals',
+    tagline: 'Talking 3D cartoon friends for children',
+    status: 'Live',
+    image: pobboImg,
+    imageAlt: 'Pobbo & Pals home screen: Ziggy, Pobbo and Snoozle above the Story, Talk and Copy me buttons',
+    summary:
+      'An open-source LLM becomes three original characters that listen, answer out loud with moving lips and feelings, and have every sentence safety-checked before it is spoken.',
+    metrics: [
+      { value: '76/76', label: 'Hard safety prompts passed' },
+      { value: '0.77 s', label: 'Median to first sentence' },
+      { value: '207', label: 'Unit tests' },
+    ],
+    stack: ['Next.js', 'TypeScript', 'three.js', 'Qwen 3.8', 'Web Workers'],
+    links: [
+      { type: 'live', label: 'Live app', url: 'https://pobbo-and-pals.vercel.app' },
+      { type: 'demo', label: 'Demo video', url: 'https://pobbo-and-pals.vercel.app/film' },
+      { type: 'repo', label: 'Source', url: 'https://github.com/Sohaib-Sarwar/pobbo-and-pals' },
+    ],
+  },
   {
     id: 'whysly',
     logo: whyslyLogo,

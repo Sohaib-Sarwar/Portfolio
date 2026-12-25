@@ -31,9 +31,12 @@ const skillIconMap = {
   'Nginx': `${DEVICON}/nginx/nginx-original.svg`,
   'Vercel': `${DEVICON}/vercel/vercel-original.svg`,
   'Chart.js': `${DEVICON}/javascript/javascript-original.svg`,
+  'three.js': `${DEVICON}/threejs/threejs-original.svg`,
+  'Vitest': `${DEVICON}/vitest/vitest-original.svg`,
+  'Playwright': `${DEVICON}/playwright/playwright-original.svg`,
 };
 
-const invertIcons = ['Express.js', 'Flask', 'GitHub', 'Vercel'];
+const invertIcons = ['Express.js', 'Flask', 'GitHub', 'Vercel', 'three.js'];
 
 const ribbonWords = [
   'CAPTIVATING', 'USER-FRIENDLY', 'ADAPTIVE', 'FLUID',
