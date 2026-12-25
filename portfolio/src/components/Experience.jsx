@@ -1,133 +1,120 @@
-import { motion, useInView, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
-import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
-import BusinessCenterOutlinedIcon from '@mui/icons-material/BusinessCenterOutlined';
-import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
-import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
-import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import { useScroll, useTransform } from 'framer-motion';
+import * as m from 'framer-motion/m';
+import { useEffect, useRef, useState } from 'react';
+import { RocketLaunchIcon } from './icons';
 import { experience, volunteering, careerHighlight } from '../data/portfolio';
 import RichText from './RichText';
 import './Experience.css';
 
-const allEntries = [
-  ...experience.map((e) => ({ ...e, isVol: false })),
+// Roles at the same company read as one story, newest first
+const places = [
+  ...experience.reduce((groups, job) => {
+    const current = groups.at(-1);
+    if (current?.name === job.company) current.roles.push(job);
+    else groups.push({ name: job.company, location: job.location, roles: [job] });
+    return groups;
+  }, []),
   {
-    role: volunteering.role,
-    company: volunteering.organization,
-    location: 'Islamabad',
-    type: 'Volunteering',
-    period: volunteering.period,
-    highlights: volunteering.highlights,
-    isVol: true,
+    name: volunteering.organization.split(',')[0],
+    location: 'Volunteering',
+    roles: [{ ...volunteering, type: null }],
   },
 ];
 
-export default function Experience() {
-  const ref = useRef(null);
-  const timelineRef = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
+const roleId = (role) => `role-${role.period.replace(/\W+/g, '-').toLowerCase()}-${role.role.split(' ')[0].toLowerCase()}`;
 
-  // Scroll-linked progress for the timeline
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 0.8', 'end 0.2'],
-  });
+function Place({ place }) {
+  const rolesRef = useRef(null);
+  const [active, setActive] = useState(0);
 
-  const progressHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
-  const rocketTop = useTransform(scrollYProgress, (v) => `calc(${v * 100}% - 16px)`);
+  // The role crossing the middle of the screen is the one being read
+  useEffect(() => {
+    const items = [...rolesRef.current.children];
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(items.indexOf(e.target))),
+      { rootMargin: '-45% 0px -54% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const { scrollYProgress } = useScroll({ target: rolesRef, offset: ['start 0.55', 'end 0.55'] });
+  const travel = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+
+  const goTo = (e, role) => {
+    e.preventDefault();
+    document.getElementById(roleId(role))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   return (
-    <section id="experience" className="experience" ref={ref} aria-labelledby="experience-title">
-      <div className="container">
-        <motion.div
-          className="experience__header"
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          <span className="experience__label">THE EXPERIENCE</span>
-          <h2 id="experience-title" className="experience__title">
-            Experience That
-            <br />
-            Brings <span className="experience__accent">Ideas to Life</span>
-          </h2>
-          <p className="experience__highlight">
-            <TrendingUpIcon sx={{ fontSize: 16 }} />
-            <span><RichText text={careerHighlight} /></span>
-          </p>
-        </motion.div>
+    <div className="xp">
+      <div className="xp__side">
+        <div className="xp__sticky">
+          <h3 className="xp__company">{place.name}</h3>
+          <p className="xp__location">{place.location}</p>
+          {place.roles.length > 1 && (
+            <ol className="xp__steps" aria-label={`Roles at ${place.name}`}>
+              {place.roles.map((role, i) => (
+                <li key={role.role}>
+                  <a
+                    href={`#${roleId(role)}`}
+                    className={`xp__step${i === active ? ' xp__step--on' : ''}`}
+                    aria-current={i === active ? 'step' : undefined}
+                    onClick={(e) => goTo(e, role)}
+                  >
+                    {role.role}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
       </div>
 
-      <div className="experience__timeline" ref={timelineRef}>
-        {/* Vertical timeline track */}
-        <div className="experience__track" aria-hidden="true">
-          <div className="experience__track-line" />
-          <motion.div
-            className="experience__track-progress"
-            style={{ height: progressHeight }}
-          />
-          <motion.div
-            className="experience__track-icon"
-            style={{ top: rocketTop }}
-          >
-            <RocketLaunchIcon sx={{ fontSize: 18 }} />
-          </motion.div>
-        </div>
+      <div className="xp__track" aria-hidden="true">
+        <m.div className="xp__fill" style={{ scaleY: scrollYProgress }} />
+        <m.div className="xp__carrier" style={{ y: travel }}>
+          <span className="xp__rocket"><RocketLaunchIcon size={16} /></span>
+        </m.div>
+      </div>
 
-        <ol className="experience__entries">
-          {allEntries.map((entry) => (
-            <motion.li
-              key={`${entry.role}-${entry.period}`}
-              className="experience__entry"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <div className="experience__entry-left">
-                <span className="experience__period">
-                  {entry.period.toUpperCase()}
-                </span>
-                <h3
-                  className={`experience__company${entry.isVol ? ' experience__company--vol' : ''}`}
-                >
-                  {entry.company}
-                </h3>
-                <div className="experience__meta">
-                  {entry.location && (
-                    <span className="experience__detail">
-                      <LocationOnOutlinedIcon sx={{ fontSize: 15 }} />
-                      {entry.location}
-                    </span>
-                  )}
-                  <span className="experience__detail">
-                    {entry.isVol ? (
-                      <VolunteerActivismIcon sx={{ fontSize: 15 }} />
-                    ) : (
-                      <BusinessCenterOutlinedIcon sx={{ fontSize: 15 }} />
-                    )}
-                    {entry.type}
-                  </span>
-                </div>
-              </div>
+      <ol className="xp__roles" ref={rolesRef}>
+        {place.roles.map((role, i) => (
+          <li key={role.period + role.role} id={roleId(role)} className={`xp__role${i === active ? ' xp__role--on' : ''}`}>
+            <p className="xp__period">
+              {role.period}
+              {role.type && <span>{role.type}</span>}
+            </p>
+            <h4 className="xp__title">{role.role}</h4>
+            <ul className="xp__list">
+              {role.highlights.map((h) => (
+                <li key={h}><RichText text={h} /></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
-              <div className="experience__node" aria-hidden="true">
-                <div className="experience__dot" />
-              </div>
-
-              <div className="experience__entry-right">
-                <h4 className="experience__role">{entry.role}</h4>
-                <ul className="experience__list">
-                  {entry.highlights.map((h) => (
-                    <li key={h} className="experience__text">
-                      <RichText text={h} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.li>
-          ))}
-        </ol>
+export default function Experience() {
+  return (
+    <section id="experience" className="experience" aria-labelledby="experience-title">
+      <div className="container">
+        <m.header
+          className="experience__header"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h2 id="experience-title" className="experience__title">
+            Experience that brings <em>ideas to life</em>
+          </h2>
+          <p className="experience__highlight"><RichText text={careerHighlight} /></p>
+        </m.header>
+        {places.map((place) => <Place key={place.name} place={place} />)}
       </div>
     </section>
   );
