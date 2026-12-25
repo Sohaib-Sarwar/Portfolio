@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import './CustomCursor.css';
 
-const INTERACTIVE = 'a, button, [role="button"], input, textarea, select, label';
+const INTERACTIVE = 'a, button, [data-drag], [role="button"], input, textarea, select, label';
 
 export default function CustomCursor() {
   const dotRef = useRef(null);
