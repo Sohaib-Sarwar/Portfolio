@@ -1,73 +1,52 @@
-import { useInView } from 'framer-motion';
-import * as m from 'framer-motion/m';
-import { useRef } from 'react';
-import {
-  EmailOutlinedIcon,
-  ArrowOutwardIcon,
-  LinkedInIcon,
-  GitHubIcon,
-  LocationOnOutlinedIcon,
-  DescriptionOutlinedIcon,
-} from './icons';
-import { personalInfo } from '../data/portfolio';
-import './Contact.css';
+import { useState } from 'react';
+import { personalInfo as me } from '../data/portfolio';
+import Word from './Word';
+import { Icon, Out, Ring } from './ui';
+
+/* Opens the visitor's own email app with the message ready to send */
+const send = (e) => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.currentTarget));
+  const body = `${f.message}\n\n${f.name}\n${f.email}`;
+  window.location.href = `mailto:${me.email}?subject=${encodeURIComponent(`Message from ${f.name}`)}&body=${encodeURIComponent(body)}`;
+};
+export const Form = () => (
+  <form className="form" onSubmit={send}>
+    <label>Your name<input name="name" autoComplete="name" required /></label>
+    <label>Your email<input name="email" type="email" autoComplete="email" required /></label>
+    <label className="form__wide">Message<textarea name="message" rows="3" required /></label>
+    <button type="submit" className="btn btn--solid send">Send message <Icon name="send" size={18} /></button>
+  </form>
+);
+
+export function Rows() {
+  const [copied, setCopied] = useState(false);
+  // Copying needs a secure page; anywhere else the email app opens instead
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(me.email); } catch { window.location.href = `mailto:${me.email}`; return; }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <ul className="crows">
+      <li><button type="button" onClick={copy}><Ring name="mail" /><span aria-live="polite">{copied ? 'Email copied' : 'Copy my email'}</span></button></li>
+      <li><Out href={me.linkedin}><Ring name="linkedin" />LinkedIn</Out></li>
+      <li><Out href={me.github}><Ring name="github" />GitHub</Out></li>
+      <li><Out href={me.resume}><Ring name="file" />Résumé</Out></li>
+      <li><p><Ring name="place" />Islamabad, Pakistan</p></li>
+    </ul>
+  );
+}
 
 export default function Contact() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
-
   return (
-    <section id="contact" className="contact" ref={ref} aria-labelledby="contact-title">
-      <div className="container">
-        <m.div
-          className="contact__content"
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="contact__text-side">
-            <h2 id="contact-title" className="contact__title">
-              Let&apos;s create{' '}
-              <span className="contact__title--accent">something real.</span>
-            </h2>
-            <p className="contact__availability">
-              <LocationOnOutlinedIcon size={16} />
-              {personalInfo.location}. {personalInfo.availability}
-            </p>
-          </div>
-
-          <div className="contact__ring-side" aria-hidden="true">
-            <div className="contact__ring" />
-          </div>
-        </m.div>
-
-        <m.div
-          className="contact__actions"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.3 }}
-        >
-          <a href={`mailto:${personalInfo.email}`} className="contact__email-formal">
-            <EmailOutlinedIcon size={20} className="contact__email-icon" />
-            <span className="contact__email-link">{personalInfo.email}</span>
-            <ArrowOutwardIcon size={14} className="contact__email-arrow" />
-          </a>
-          <div className="contact__social">
-            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="contact__social-link">
-              <LinkedInIcon size={18} />
-              LinkedIn
-            </a>
-            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="contact__social-link">
-              <GitHubIcon size={18} />
-              GitHub
-            </a>
-            <a href={personalInfo.resume} target="_blank" rel="noopener noreferrer" className="contact__social-link">
-              <DescriptionOutlinedIcon size={18} />
-              View Resume
-            </a>
-          </div>
-        </m.div>
+    <>
+      <Word text="LET’S TALK" ratio={0.25} />
+      <h2 className="sr">Contact</h2>
+      <div className="contact">
+        <div><p className="contact__lead">Tell me what you need built.</p><Rows /></div>
+        <Form />
       </div>
-    </section>
+    </>
   );
 }
