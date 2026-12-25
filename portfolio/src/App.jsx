@@ -1,43 +1,27 @@
-import { Suspense } from 'react'
-import { LazyMotion, MotionConfig } from 'framer-motion'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Experience from './components/Experience'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
-import CustomCursor from './components/CustomCursor'
-import './App.css'
-import './apple.css'
+import Contact from './components/Contact';
+import { Experience, Quote } from './components/Experience';
+import Hero from './components/Hero';
+import Nav from './components/Nav';
+import { Certs, Skills } from './components/Skills';
+import Time from './components/Time';
+import { Clients, Products } from './components/Work';
 
-// The animation engine arrives after the page is already readable
-const loadMotion = () => import('./lib/motionFeatures').then((mod) => mod.default)
-
-const sections = [About, Experience, Projects, Skills, Contact]
-
-function App() {
+export default function App() {
   return (
-    <LazyMotion features={loadMotion} strict>
-      {/* Honors the OS "reduce motion" setting for every framer-motion animation */}
-      <MotionConfig reducedMotion="user">
-        <div className="app">
-          <a href="#main" className="skip-link">Skip to content</a>
-          <CustomCursor />
-          <Navbar />
-          <main id="main">
-            <Hero />
-            {/* Each boundary wakes up on its own, so no single long task blocks input */}
-            {sections.map((Section, i) => (
-              <Suspense key={i}><Section /></Suspense>
-            ))}
-          </main>
-          <Footer />
-        </div>
-      </MotionConfig>
-    </LazyMotion>
-  )
+    <div className="site">
+      <Nav />
+      <main>
+        <section id="hero"><Hero /></section>
+        <section id="products"><Products /></section>
+        <section id="clients"><Clients /></section>
+        <section id="experience"><Experience /></section>
+        <section id="quote"><Quote /></section>
+        <section id="skills"><Skills /></section>
+        <section id="certs"><Certs /></section>
+        <section id="time"><Time /></section>
+        <section id="contact"><Contact /></section>
+      </main>
+      <footer>Muhammad Sohaib Sarwar, Islamabad</footer>
+    </div>
+  );
 }
-
-export default App
