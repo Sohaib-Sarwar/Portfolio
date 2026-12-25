@@ -2,6 +2,7 @@ import fintraxaLogo from '../assets/products/fintraxa.webp';
 import pobboLogo from '../assets/products/pobbo-and-pals.svg';
 import psxLogo from '../assets/products/psx-mufap.svg';
 import thryvenaLogo from '../assets/products/thryvena.svg';
+import vornexLogo from '../assets/products/vornex.webp';
 import whyslyLogo from '../assets/products/whysly.webp';
 
 // Single source of truth for the site's text. Every figure comes from the CV, the project's README or its live site.
@@ -16,7 +17,7 @@ export const personalInfo = {
 
 export const heroProof = [
   { value: '1.5+', label: 'Years experience' },
-  { value: '7', label: 'Products built' },
+  { value: '8', label: 'Products built' },
   { value: '1,000+', label: 'Daily orders' },
 ];
 
@@ -70,6 +71,23 @@ export const products = [
       { label: 'Live app', url: 'https://pobbo-and-pals.vercel.app' },
       { label: 'Demo video', url: 'https://pobbo-and-pals.vercel.app/film' },
       { label: 'Source', url: 'https://github.com/Sohaib-Sarwar/pobbo-and-pals' },
+    ],
+  },
+  {
+    id: 'vornex',
+    title: 'Vornex',
+    logo: vornexLogo,
+    line: 'Self-custody crypto wallet for sending money home',
+    about: 'Holds eight digital assets and keeps every key inside the phone. Fixed rules stop lookalike addresses before you pay. Built by a team of three, on public test networks.',
+    facts: [
+      { value: '6', label: 'blockchain networks' },
+      { value: '65', label: 'automated tests passed' },
+    ],
+    links: [
+      { label: 'Website', url: 'https://vornex-wallet.vercel.app' },
+      { label: 'Demo video', url: 'https://vornex-wallet.vercel.app/#demo' },
+      { label: 'Android app', url: 'https://vornex-wallet.vercel.app/download' },
+      { label: 'Source', url: 'https://github.com/Sohaib-Sarwar/vornex' },
     ],
   },
   {
