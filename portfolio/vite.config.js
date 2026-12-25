@@ -5,7 +5,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   // The second build (--ssr) only feeds scripts/prerender.mjs
-  build: isSsrBuild ? { copyPublicDir: false } : {
+  // assetsInlineLimit 0: fonts and icons stay files, so they can be preloaded and cached
+  build: isSsrBuild ? { copyPublicDir: false, assetsInlineLimit: 0 } : {
+    assetsInlineLimit: 0,
     rollupOptions: {
       output: {
         // React in its own long-lived file, so a content edit doesn't re-download it
