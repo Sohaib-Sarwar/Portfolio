@@ -17,8 +17,6 @@ export const personalInfo = {
   title: 'Software Engineer',
   headline: 'Software Engineer · AI & Full-Stack (Python · Node.js · React · Django) · DevOps · SQA',
   email: 'msarwar.bese23seecs@seecs.edu.pk',
-  // Not rendered anywhere. Ask Sohaib before displaying it publicly.
-  phone: '+92-300-5544280',
   linkedin: 'https://www.linkedin.com/in/muhammadsohaibsarwar/',
   github: 'https://github.com/Sohaib-Sarwar',
   githubOrg: 'https://github.com/transfinancial',
