@@ -11,7 +11,7 @@ export const personalInfo = {
   email: 'msarwar.bese23seecs@seecs.edu.pk',
   linkedin: 'https://www.linkedin.com/in/muhammadsohaibsarwar/',
   github: 'https://github.com/Sohaib-Sarwar',
-  resume: 'https://drive.google.com/file/d/1DwgG2PXgfY46R5xKqMwTE8Lnv0sw0_iL/view',
+  resume: '/Muhammad_Sohaib_Sarwar_CV.pdf',
   philosophy: 'Code you can trust.',
 };
 

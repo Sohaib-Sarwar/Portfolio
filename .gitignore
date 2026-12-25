@@ -19,6 +19,8 @@ dist/
 
 # Private application files (contain phone number)
 *.pdf
+# The one public PDF: the CV the site links to (no phone number)
+!portfolio/public/Muhammad_Sohaib_Sarwar_CV.pdf
 Zindigi_Application_Email.md
 
 # Resume workspace (private: contains contact details)
