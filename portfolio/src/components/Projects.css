@@ -559,3 +559,28 @@
     padding: 12px;
   }
 }
+
+/* Phones: keep every metric inside its box */
+@media (max-width: 480px) {
+  .pj-metrics {
+    gap: 8px;
+  }
+  .pj-metric {
+    padding: 12px 8px;
+  }
+  .pj-metric__value {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .pj-tile {
+    padding: 24px 14px;
+  }
+  .pj-metric__value {
+    font-size: 1.15rem;
+  }
+  .pj-metric__label {
+    font-size: 0.7rem;
+  }
+}
