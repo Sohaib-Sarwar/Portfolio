@@ -50,7 +50,7 @@ npm run dev
 portfolio/
   src/data/        all site content and the tech icons
   src/components/  one component and one stylesheet per section
-  src/lib/         shared time, frame loop and glass effect
+  src/lib/         shared time and frame loop
   src/assets/      project images and logos
   scripts/         pre-rendering and the globe's land mask
 ```
