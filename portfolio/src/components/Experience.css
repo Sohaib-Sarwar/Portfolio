@@ -145,7 +145,7 @@
 }
 
 .xp__role + .xp__role {
-  margin-top: 72px;
+  margin-top: 88px;
 }
 
 .xp__period {
@@ -161,45 +161,56 @@
 }
 
 .xp__title {
-  margin: 10px 0 20px;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  margin: 8px 0 6px;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.025em;
-  line-height: 1.12;
-  color: var(--text-muted);
-  transition: color 0.4s ease;
+  line-height: 1.15;
 }
 
-.xp__role--on .xp__title {
-  color: var(--text-primary);
-}
-
-.xp__list {
-  list-style: none;
-  max-width: 62ch;
-}
-
-.xp__list li {
-  padding: 12px 0;
-  font-size: 0.98rem;
-  line-height: 1.6;
+.xp__summary {
+  font-size: 1rem;
   color: var(--text-secondary);
 }
 
-.xp__list li + li {
-  border-top: 1px solid var(--border);
+/* The result is the loudest thing in the section */
+.xp__impact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 40px;
+  margin-top: 32px;
 }
 
-.xp__list strong {
-  color: var(--text-primary);
+.xp__impact div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.xp__impact dd {
+  font-size: clamp(2.5rem, 4.4vw, 3.75rem);
   font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--signal);
+  white-space: nowrap;
+}
+
+.xp__impact dt {
+  max-width: 22ch;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--text-primary);
 }
 
 @media (max-width: 1024px) {
   .xp {
     grid-template-columns: 220px 32px minmax(0, 1fr);
     column-gap: 24px;
+  }
+  .xp__impact {
+    gap: 28px 36px;
   }
 }
 
@@ -231,6 +242,33 @@
     display: none;
   }
   .xp__role + .xp__role {
-    margin-top: 52px;
+    margin-top: 56px;
+  }
+  /* One line per result */
+  .xp__impact {
+    display: block;
+    margin-top: 18px;
+  }
+  .xp__impact div {
+    flex-direction: row-reverse;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .xp__impact dd {
+    flex: 0 0 118px;
+    font-size: 2rem;
+  }
+  .xp__impact dt {
+    flex: 1;
+    max-width: none;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .xp__impact dd {
+    flex-basis: 98px;
+    font-size: 1.65rem;
   }
 }

@@ -86,11 +86,17 @@ function Place({ place }) {
               {role.type && <span>{role.type}</span>}
             </p>
             <h4 className="xp__title">{role.role}</h4>
-            <ul className="xp__list">
-              {role.highlights.map((h) => (
-                <li key={h}><RichText text={h} /></li>
-              ))}
-            </ul>
+            <p className="xp__summary">{role.summary}</p>
+            {role.impact.length > 0 && (
+              <dl className="xp__impact">
+                {role.impact.map(({ value, label }) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </li>
         ))}
       </ol>

@@ -35,8 +35,9 @@ export const personalInfo = {
   philosophy: 'Code you can trust.',
 };
 
-export const careerHighlight = '**1.5+ years** shipping production software for US clients.';
+export const careerHighlight = '**1.5+ years** shipping production software for US clients. Promoted **twice in 7 months**.';
 
+// impact: the result first, then a few words. Wording follows the CV.
 export const experience = [
   {
     role: 'Software Engineer',
@@ -44,12 +45,12 @@ export const experience = [
     location: 'Islamabad',
     type: 'Full-time, Hybrid',
     period: 'Jan 2026 – Present',
-    highlights: [
-      'Own end-to-end delivery of **2 enterprise platforms** for US clients: requirements, design review, development, deployment, and post-release support.',
-      'Lead client meetings and weekly demos across time zones, translating business needs into technical specs, API contracts, and estimates with **zero missed SLAs** on Jira.',
+    summary: 'Client meetings, design, development, testing, and release.',
+    impact: [
+      { value: '2', label: 'enterprise platforms owned end to end' },
       // TODO: confirm metric (15+ releases)
-      'Lead QA across releases (unit, integration, regression, black-box, white-box), shipping **15+ releases** with zero critical defects.',
-      'Enforce peer code reviews, Git workflows, .env-based configuration, and planned database migrations.',
+      { value: '15+', label: 'production releases led' },
+      { value: '1,000+', label: 'daily orders automated' },
     ],
   },
   {
@@ -58,11 +59,10 @@ export const experience = [
     location: 'Islamabad',
     type: 'Part-time',
     period: 'Sep 2025 – Dec 2025',
-    highlights: [
-      'Shipped production REST APIs and microservices in Node.js/Express and Django.',
+    summary: 'Production REST APIs in Node.js and Django.',
+    impact: [
       // TODO: confirm metric (30%)
-      'Cut API response time by **30%** via query optimization, indexing, and connection pooling (MongoDB, PostgreSQL).',
-      'Integrated ML inference into live applications through secure REST endpoints with graceful degradation.',
+      { value: '30%', label: 'cut from API response time' },
     ],
   },
   {
@@ -71,11 +71,12 @@ export const experience = [
     location: 'Islamabad',
     type: 'Internship',
     period: 'Jun 2025 – Aug 2025',
-    highlights: [
+    summary: 'React interfaces and team documentation.',
+    impact: [
       // TODO: confirm metric (6 weeks)
-      'Shipped responsive React.js interfaces to production within **6 weeks**.',
+      { value: '6 weeks', label: 'to ship React to production' },
       // TODO: confirm metric (40%)
-      'Authored documentation and tooling that cut intern onboarding ramp by **40%**.',
+      { value: '40%', label: 'less onboarding time for interns' },
     ],
   },
 ];
@@ -403,11 +404,8 @@ export const volunteering = {
   role: 'Social Worker (Internship, Hybrid)',
   organization: 'Al Khidmat Foundation Lahore, Islamabad',
   period: 'Jun 2025 – Aug 2025',
-  highlights: [
-    'Organized community welfare events: food drives, health camps, and educational outreach programs',
-    'Led social media marketing campaigns; coordinated event management, logistics, and volunteer teams',
-    'Developed skills in public relations, fundraising, and non-profit operations',
-  ],
+  summary: 'Food drives, health camps, and educational outreach.',
+  impact: [],
 };
 
 export const hobbies = [
