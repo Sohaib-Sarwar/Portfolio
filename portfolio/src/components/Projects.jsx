@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import * as m from 'framer-motion/m';
-import { GitHubIcon, ArrowOutwardIcon, PlayArrowRoundedIcon, LockOutlinedIcon } from './icons';
+import { AddIcon, GitHubIcon, ArrowOutwardIcon, PlayArrowRoundedIcon, LockOutlinedIcon } from './icons';
 import { projects, workGroups, personalInfo } from '../data/portfolio';
 import { techIcons, invertedIcons } from '../data/techIcons';
 import './Projects.css';
@@ -37,7 +38,8 @@ function Links({ title, links, showUrl = false }) {
           title={link.url}
         >
           {LINK_ICON[link.type] ?? LINK_ICON.live}
-          <span>{showUrl && link.type !== 'demo' ? prettyUrl(link.url) : link.label}</span>
+          {showUrl && link.type !== 'demo' && <span className="pj-link__url">{prettyUrl(link.url)}</span>}
+          <span className={showUrl && link.type !== 'demo' ? 'pj-link__label' : undefined}>{link.label}</span>
         </a>
       ))}
     </div>
@@ -122,10 +124,22 @@ function Stack({ stack }) {
   );
 }
 
+/* On phones a card leads with its picture, numbers and links; this opens the rest.
+   Wider screens always show everything, so the button is hidden there. */
+function DetailsButton({ title, open, onToggle }) {
+  return (
+    <button type="button" className="pj-toggle" aria-expanded={open} aria-label={`${title}: details`} onClick={onToggle}>
+      {open ? 'Less' : 'Details'}
+      <AddIcon size={18} />
+    </button>
+  );
+}
+
 /* Large tile: product screenshot beside the copy, alternating sides */
 function FeatureCard({ project, flip }) {
+  const [open, setOpen] = useState(false);
   return (
-    <m.article className={`pj-feature${flip ? ' pj-feature--flip' : ''}`} {...reveal}>
+    <m.article className={`pj-feature${flip ? ' pj-feature--flip' : ''}${open ? ' pj-card--open' : ''}`} {...reveal}>
       <a
         className="pj-feature__media"
         href={project.links[0]?.url}
@@ -138,6 +152,7 @@ function FeatureCard({ project, flip }) {
       </a>
       <div className="pj-feature__body">
         <Status project={project} />
+        <DetailsButton title={project.title} open={open} onToggle={() => setOpen(!open)} />
         <Brand project={project} />
         <p className="pj-summary">{project.summary}</p>
         <Metrics metrics={project.metrics} />
@@ -151,9 +166,11 @@ function FeatureCard({ project, flip }) {
 /* Medium tile for NDA client work: no screenshots, outcomes first */
 function TileCard({ project }) {
   const { client } = project;
+  const [open, setOpen] = useState(false);
   return (
-    <m.article className="pj-tile" {...reveal}>
+    <m.article className={`pj-tile${open ? ' pj-card--open' : ''}`} {...reveal}>
       <Status project={project} />
+      <DetailsButton title={project.title} open={open} onToggle={() => setOpen(!open)} />
       <Brand project={project} />
       {client && (
         <p className="pj-client">

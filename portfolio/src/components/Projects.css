@@ -353,6 +353,11 @@
   text-underline-offset: 3px;
 }
 
+.pj-link__label,
+.pj-toggle {
+  display: none;
+}
+
 /* --- Feature tiles --- */
 .pj-features {
   display: flex;
@@ -503,15 +508,12 @@
 @media (max-width: 1024px) {
   .pj-feature,
   .pj-feature--flip {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
+    padding: 24px;
   }
-  .pj-feature--flip .pj-feature__media {
-    order: 0;
-  }
-  .pj-feature__body,
-  .pj-feature--flip .pj-feature__body {
-    padding: 0 8px 8px;
+  .pj-metric {
+    padding: 12px 10px;
   }
   .pj-row {
     grid-template-columns: 1fr auto;
@@ -560,22 +562,133 @@
   }
 }
 
-/* Phones: keep every metric inside its box */
-@media (max-width: 480px) {
+/* Phones and small tablets: short cards. Picture, name, numbers and links;
+   the rest opens on request */
+@media (max-width: 768px) {
+  .pj-features,
+  .pj-tiles {
+    gap: 16px;
+  }
+  .pj-feature,
+  .pj-feature--flip {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .pj-feature--flip .pj-feature__media {
+    order: 0;
+  }
+  .pj-feature__media {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .pj-feature__media img {
+    aspect-ratio: 16 / 9;
+    object-position: top;
+  }
+  .pj-feature__body,
+  .pj-feature--flip .pj-feature__body,
+  .pj-tile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 16px 16px 8px;
+  }
+  .pj-feature__body > :not(.pj-badges, .pj-toggle),
+  .pj-tile > :not(.pj-badges, .pj-toggle) {
+    grid-column: 1 / -1;
+  }
+  .pj-badges {
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .pj-brand {
+    gap: 12px;
+  }
+  .pj-brand__logo,
+  .pj-brand__mono {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+  }
+  .pj-title {
+    font-size: 1.3rem;
+  }
+  .pj-tagline {
+    margin-top: 2px;
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
   .pj-metrics {
-    gap: 8px;
+    gap: 12px;
+    margin-top: 16px;
   }
   .pj-metric {
-    padding: 12px 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
   }
+  .pj-client,
+  .pj-summary,
+  .pj-tech {
+    display: none;
+  }
+  .pj-card--open .pj-client,
+  .pj-card--open .pj-summary {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.95rem;
+  }
+  .pj-card--open .pj-tech {
+    display: flex;
+    margin-top: 14px;
+  }
+  .pj-feature__body > .pj-links,
+  .pj-tile > .pj-links {
+    gap: 0 16px;
+    margin-top: 10px;
+    padding-top: 0;
+  }
+  .pj-link {
+    min-height: 44px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .pj-link__url {
+    display: none;
+  }
+  .pj-link__label {
+    display: inline;
+  }
+  .pj-toggle {
+    margin: -8px 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .pj-toggle svg {
+    transition: transform 0.3s var(--ease-apple);
+  }
+  .pj-toggle[aria-expanded='true'] svg {
+    transform: rotate(45deg);
+  }
+}
+
+/* Phones: keep every metric inside its box */
+@media (max-width: 480px) {
   .pj-metric__value {
     white-space: nowrap;
   }
 }
 
 @media (max-width: 360px) {
-  .pj-tile {
-    padding: 24px 14px;
+  .pj-feature .pj-link svg {
+    display: none;
   }
   .pj-metric__value {
     font-size: 1.15rem;
