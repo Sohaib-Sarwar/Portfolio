@@ -192,29 +192,6 @@ export const workGroups = [
 // Detail lives in the README behind each Source link.
 export const projects = [
   {
-    id: 'pobbo-and-pals',
-    logo: pobboLogo,
-    group: 'featured',
-    title: 'Pobbo & Pals',
-    tagline: 'Talking 3D cartoon friends for children',
-    status: 'Live',
-    image: pobboImg,
-    imageAlt: 'Pobbo & Pals home screen: Ziggy, Pobbo and Snoozle above the Story, Talk and Copy me buttons',
-    summary:
-      'An open-source LLM becomes three original characters that listen, answer out loud with moving lips and feelings, and have every sentence safety-checked before it is spoken.',
-    metrics: [
-      { value: '76/76', label: 'Hard safety prompts passed' },
-      { value: '0.77 s', label: 'Median to first sentence' },
-      { value: '207', label: 'Unit tests' },
-    ],
-    stack: ['Next.js', 'TypeScript', 'three.js', 'Qwen 3.8', 'Web Workers'],
-    links: [
-      { type: 'live', label: 'Live app', url: 'https://pobbo-and-pals.vercel.app' },
-      { type: 'demo', label: 'Demo video', url: 'https://pobbo-and-pals.vercel.app/film' },
-      { type: 'repo', label: 'Source', url: 'https://github.com/Sohaib-Sarwar/pobbo-and-pals' },
-    ],
-  },
-  {
     id: 'whysly',
     logo: whyslyLogo,
     group: 'featured',
@@ -257,6 +234,29 @@ export const projects = [
     links: [
       { type: 'live', label: 'Live app', url: 'https://fintraxa.vercel.app' },
       { type: 'repo', label: 'Source', url: 'https://github.com/Sohaib-Sarwar/Fintraxa' },
+    ],
+  },
+  {
+    id: 'pobbo-and-pals',
+    logo: pobboLogo,
+    group: 'featured',
+    title: 'Pobbo & Pals',
+    tagline: 'Talking 3D cartoon friends for children',
+    status: 'Live',
+    image: pobboImg,
+    imageAlt: 'Pobbo & Pals home screen: Ziggy, Pobbo and Snoozle above the Story, Talk and Copy me buttons',
+    summary:
+      'An open-source LLM becomes three original characters that listen, answer out loud with moving lips and feelings, and have every sentence safety-checked before it is spoken.',
+    metrics: [
+      { value: '76/76', label: 'Hard safety prompts passed' },
+      { value: '0.77 s', label: 'Median to first sentence' },
+      { value: '207', label: 'Unit tests' },
+    ],
+    stack: ['Next.js', 'TypeScript', 'three.js', 'Qwen 3.8', 'Web Workers'],
+    links: [
+      { type: 'live', label: 'Live app', url: 'https://pobbo-and-pals.vercel.app' },
+      { type: 'demo', label: 'Demo video', url: 'https://pobbo-and-pals.vercel.app/film' },
+      { type: 'repo', label: 'Source', url: 'https://github.com/Sohaib-Sarwar/pobbo-and-pals' },
     ],
   },
   {
