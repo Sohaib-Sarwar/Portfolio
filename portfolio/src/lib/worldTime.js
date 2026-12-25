@@ -54,8 +54,13 @@ const formatter = (tz, options) => {
 };
 
 export const formatTime = (date, tz) => formatter(tz, { hour: 'numeric', minute: '2-digit' }).format(date);
-export const formatDay = (date, tz) =>
-  formatter(tz, { weekday: 'short', month: 'short', day: 'numeric' }).format(date);
+
+/* The same time in pieces: { hour: '1', minute: '39', period: 'PM' } */
+export const timeParts = (date, tz) => {
+  const parts = formatter(tz, { hour: 'numeric', minute: '2-digit' }).formatToParts(date);
+  const get = (type) => parts.find((p) => p.type === type)?.value;
+  return { hour: get('hour'), minute: get('minute'), period: get('dayPeriod') };
+};
 
 /* Offset from UTC in ms, daylight saving included */
 export function zoneOffset(tz, at) {

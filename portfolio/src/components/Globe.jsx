@@ -205,12 +205,12 @@ export default function Globe({ place, focusKey }) {
         const t = s.reduced ? 0.4 : (now / 2400) % 1;
         ctx.beginPath();
         ctx.arc(x, y, 4 + t * 12, 0, 7);
-        ctx.strokeStyle = `rgba(249,115,22,${(0.7 * (1 - t)).toFixed(2)})`;
+        ctx.strokeStyle = `rgba(48,209,88,${(0.7 * (1 - t)).toFixed(2)})`;
         ctx.stroke();
       }
       ctx.beginPath();
       ctx.arc(x, y, on ? 4 : 3, 0, 7);
-      ctx.fillStyle = on ? '#f97316' : '#fff';
+      ctx.fillStyle = on ? '#30d158' : '#fff';
       ctx.fill();
       ctx.lineWidth = 2;
       ctx.strokeStyle = '#000';

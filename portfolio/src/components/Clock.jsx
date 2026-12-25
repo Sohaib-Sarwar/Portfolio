@@ -1,33 +1,68 @@
 import { useEffect, useRef } from 'react';
-import { formatTime, getShift, setShift, useDisplayedTime, zoneOffset } from '../lib/worldTime';
+import { formatTime, getShift, setShift, timeParts, useDisplayedTime } from '../lib/worldTime';
 import { prefersReducedMotion, useVisibleFrame } from '../lib/useVisibleFrame';
 
-const C = 150;
+const C = 200;
 const HOUR = 3600000;
 const DAY = 24 * HOUR;
+const FIVES = Array.from({ length: 12 }, (_, i) => i * 5);
 
+/* Rings are read at 3 o'clock, inside the capsule */
 const polar = (deg, r) => {
-  const a = ((deg - 90) * Math.PI) / 180;
+  const a = (deg * Math.PI) / 180;
   return `${(C + Math.cos(a) * r).toFixed(2)} ${(C + Math.sin(a) * r).toFixed(2)}`;
 };
-const ticks = (keep, from, to) =>
+const ticks = (from, to, keep) =>
   Array.from({ length: 60 }, (_, i) => i)
     .filter(keep)
     .map((i) => `M${polar(i * 6, from)}L${polar(i * 6, to)}`)
     .join('');
-const MINUTES = ticks((i) => i % 5 !== 0, 130, 136);
-const HOURS = ticks((i) => i % 5 === 0 && i % 15 !== 0, 120, 136);
-const QUARTERS = ticks((i) => i % 15 === 0, 112, 136);
+const major = (i) => i % 5 === 0;
+const minor = (i) => i % 5 !== 0;
 
-/* A quiet analog dial. The hands glide every frame; drag (or use the arrow keys)
-   to turn time, and it eases back to now when let go. */
+const RINGS = {
+  seconds: { minor: ticks(183, 193, minor), major: ticks(177, 193, major), numbers: 157 },
+  minutes: { minor: ticks(119, 127, minor), major: ticks(115, 127, major), numbers: 98 },
+};
+
+function Ring({ name, ref }) {
+  const ring = RINGS[name];
+  return (
+    <g ref={ref} className={`clock__ring clock__ring--${name}`}>
+      <g>
+        <path d={ring.minor} className="clock__tick" />
+        <path d={ring.major} className="clock__tick clock__tick--major" />
+      </g>
+      {FIVES.map((n) => (
+        <text key={n} transform={`translate(${polar(n * 6, ring.numbers)})`}>{n}</text>
+      ))}
+    </g>
+  );
+}
+
+/* Turns a ring so that `value` (0 to 60) sits in the capsule; the numbers stay upright */
+function turnRing(el, value, radius, clearCapsule) {
+  const [marks, ...numbers] = el.children;
+  marks.setAttribute('transform', `rotate(${(-value * 6).toFixed(3)} ${C} ${C})`);
+  numbers.forEach((number, i) => {
+    const deg = (FIVES[i] - value) * 6;
+    number.setAttribute('transform', `translate(${polar(deg, radius)})`);
+    if (!clearCapsule) return;
+    // The large minute takes this place, so ring numbers fade out as they reach it
+    const away = Math.abs(((((deg + 180) % 360) + 360) % 360) - 180);
+    number.setAttribute('opacity', Math.max(0, Math.min(1, (away - 19) / 9)).toFixed(2));
+  });
+}
+
+/* The hour stands still while the minutes and seconds turn around it. Drag the dial
+   (or use the arrow keys) to change the time; it eases back to now when let go. */
 export default function Clock({ place }) {
   const root = useRef(null);
-  const hour = useRef(null);
-  const minute = useRef(null);
-  const second = useRef(null);
-  const motion = useRef({ offset: null, dragging: false, angle: 0, releaseAt: 0, reduced: false });
+  const seconds = useRef(null);
+  const minutes = useRef(null);
+  const motion = useRef({ dragging: false, angle: 0, releaseAt: 0, reduced: false });
   const time = useDisplayedTime();
+  const { hour, minute, period } = time ? timeParts(time, place.tz) : {};
 
   useEffect(() => {
     motion.current.reduced = prefersReducedMotion();
@@ -35,27 +70,17 @@ export default function Clock({ place }) {
 
   useVisibleFrame(root, (now, dt) => {
     const s = motion.current;
-    const real = Date.now();
-
-    // Let go: hold for a moment so the times can be read, then ease back to now
     let shift = getShift();
+    // Let go: hold for a moment so the times can be read, then ease back to now
     if (shift && !s.dragging && now > s.releaseAt) {
       shift = s.reduced ? 0 : shift * Math.exp(-dt * 4);
       setShift(Math.abs(shift) < 400 ? 0 : shift);
       shift = getShift();
     }
-
-    // Changing city sweeps the hands to the new zone
-    const target = zoneOffset(place.tz, real + shift);
-    if (s.offset === null || s.reduced) s.offset = target;
-    s.offset += (target - s.offset) * (1 - Math.exp(-dt * 4.5));
-    if (Math.abs(target - s.offset) < 300) s.offset = target;
-
-    const wall = (real + shift + s.offset) % DAY;
-    const sec = s.reduced ? Math.floor(real / 1000) % 60 : (real / 1000) % 60;
-    hour.current.setAttribute('transform', `rotate(${((wall / (12 * HOUR)) * 360) % 360} ${C} ${C})`);
-    minute.current.setAttribute('transform', `rotate(${((wall / HOUR) * 360) % 360} ${C} ${C})`);
-    second.current.setAttribute('transform', `rotate(${sec * 6} ${C} ${C})`);
+    const real = Date.now();
+    const sec = (real / 1000) % 60;
+    turnRing(seconds.current, s.reduced ? Math.floor(sec) : sec, RINGS.seconds.numbers);
+    turnRing(minutes.current, ((real + shift) / 60000) % 60, RINGS.minutes.numbers, true);
   });
 
   const pointerAngle = (e) => {
@@ -76,7 +101,7 @@ export default function Clock({ place }) {
     const angle = pointerAngle(e);
     const delta = ((angle - s.angle + 540) % 360) - 180; // shortest way round
     s.angle = angle;
-    turn((delta / 360) * HOUR);
+    turn((-delta / 360) * HOUR); // the minute ring stays under the pointer
   };
   const release = () => {
     motion.current.dragging = false;
@@ -90,8 +115,6 @@ export default function Clock({ place }) {
     turn(step * 15 * 60000);
   };
 
-  const label = time ? formatTime(time, place.tz) : '';
-
   return (
     <div
       ref={root}
@@ -102,7 +125,7 @@ export default function Clock({ place }) {
       aria-valuemin={-24}
       aria-valuemax={24}
       aria-valuenow={Math.round((getShift() / HOUR) * 4) / 4}
-      aria-valuetext={`${label} in ${place.city}`}
+      aria-valuetext={time ? `${formatTime(time, place.tz)} in ${place.city}` : undefined}
       data-drag
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -110,26 +133,13 @@ export default function Clock({ place }) {
       onPointerCancel={release}
       onKeyDown={onKeyDown}
     >
-      <svg viewBox="0 0 300 300" aria-hidden="true">
-        <circle cx={C} cy={C} r="148.5" className="clock__rim" />
-        <circle cx={C} cy={C} r="142" className="clock__face" />
-        <path d={MINUTES} className="clock__minutes" />
-        <path d={HOURS} className="clock__hours" />
-        <path d={QUARTERS} className="clock__quarters" />
-        <text x={C} y="98" className="clock__city">{place.city}</text>
-        <text x={C} y="212" className="clock__digits">{label}</text>
-        <g ref={hour}>
-          <path d="M150 168V84" className="clock__halo" strokeWidth="11" />
-          <path d="M150 168V84" className="clock__hand" strokeWidth="6" />
-        </g>
-        <g ref={minute}>
-          <path d="M150 172V46" className="clock__halo" strokeWidth="8.5" />
-          <path d="M150 172V46" className="clock__hand" strokeWidth="3.5" />
-        </g>
-        <g ref={second}>
-          <path d="M150 178V34" className="clock__second" />
-        </g>
-        <circle cx={C} cy={C} r="5" className="clock__pin" />
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <path d="M396 170H284a30 30 0 0 0 0 60H396" className="clock__capsule" />
+        <Ring name="seconds" ref={seconds} />
+        <Ring name="minutes" ref={minutes} />
+        <text key={`${place.code}${hour}`} x="196" y={C} className="clock__hour">{hour}</text>
+        <text x="196" y="246" className="clock__period">{period}</text>
+        <text x="288" y={C} className="clock__minute">{minute}</text>
       </svg>
     </div>
   );
