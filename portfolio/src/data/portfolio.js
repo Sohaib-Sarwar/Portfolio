@@ -1,6 +1,6 @@
 import fintraxaLogo from '../assets/products/fintraxa.webp';
+import nirkhLogo from '../assets/products/nirkh.svg';
 import pobboLogo from '../assets/products/pobbo-and-pals.svg';
-import psxLogo from '../assets/products/psx-mufap.svg';
 import thryvenaLogo from '../assets/products/thryvena.svg';
 import vornexLogo from '../assets/products/vornex.webp';
 import whyslyLogo from '../assets/products/whysly.webp';
@@ -49,7 +49,7 @@ export const products = [
     line: 'AI money copilot for investors in Pakistan',
     about: 'Brings shares, mutual funds, dividends, tax and spending into one ledger. Every figure is calculated exactly, then explained by AI.',
     facts: [
-      { value: '1,340+', label: 'stocks and funds tracked' },
+      { value: '1,350+', label: 'stocks and funds tracked' },
       { value: '350+', label: 'tests guard every figure' },
     ],
     links: [
@@ -91,18 +91,19 @@ export const products = [
     ],
   },
   {
-    id: 'psx-mufap',
-    title: 'PSX–MUFAP',
-    logo: psxLogo,
-    line: 'Open market data API for Pakistan',
-    about: 'Collects stock exchange and mutual fund data and serves it through 20+ documented REST endpoints. Built with FastAPI and packaged with Docker.',
+    id: 'nirkh',
+    title: 'Nirkh',
+    logo: nirkhLogo,
+    line: "Pakistan's market prices, open to all",
+    about: 'Closing prices for every listing on the stock exchange and daily prices for mutual funds, on a fast website and a free JSON API. It also powers Fintraxa.',
     facts: [
-      { value: '990+', label: 'stocks and funds served' },
-      { value: '<50 ms', label: 'per cached request' },
+      { value: '1,350+', label: 'stocks and funds covered' },
+      { value: 'Free', label: 'API, no key or sign-up' },
     ],
     links: [
-      { label: 'Docs', url: 'https://sohaib-sarwar.github.io/PSX-MUFAP-MicroService/' },
-      { label: 'Source', url: 'https://github.com/transfinancial/PK-Finance-Microservices' },
+      { label: 'Website', url: 'https://nirkh.vercel.app' },
+      { label: 'API', url: 'https://nirkh.vercel.app/#/api' },
+      { label: 'Source', url: 'https://github.com/Sohaib-Sarwar/Nirkh' },
     ],
   },
   {
