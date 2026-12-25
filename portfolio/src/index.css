@@ -73,7 +73,7 @@
   --accent-green-dim: rgba(48, 209, 88, 0.14);
   --accent-blue: #2997ff;
   --accent-blue-dim: rgba(41, 151, 255, 0.14);
-  --signal: #f97316; /* clock second hand and the chosen city */
+  --signal: var(--accent-green); /* the clock's capsule, the chosen city and impact numbers */
   --accent: var(--accent-blue);
   --accent-dim: var(--accent-blue-dim);
   --accent-border: rgba(41, 151, 255, 0.4);
@@ -87,7 +87,7 @@
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   --max-width: 1200px;
   --section-padding: 120px;
-  --nav-height: 80px;
+  --nav-height: 64px;
 }
 
 *, *::before, *::after {
