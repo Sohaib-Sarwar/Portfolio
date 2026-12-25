@@ -78,9 +78,9 @@ export default function Globe({ place, focusKey }) {
       const cy = h * num('--globe-y', 0.56);
       const ctx = canvas.getContext('2d');
       const body = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.5, R * 0.1, cx, cy, R);
-      body.addColorStop(0, '#17171a');
-      body.addColorStop(1, '#070708');
-      view.current = { ctx, w, h, dpr, R, cx, cy, body, dots: view.current?.dots ?? landVectors() };
+      body.addColorStop(0, '#161616');
+      body.addColorStop(1, '#000');
+      view.current = { accent: css.getPropertyValue('--ac-text').trim() || '#fff', ctx, w, h, dpr, R, cx, cy, body, dots: view.current?.dots ?? landVectors() };
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -126,7 +126,7 @@ export default function Globe({ place, focusKey }) {
       }
     }
 
-    const { ctx, w, h, dpr, R, cx, cy, body, dots } = v;
+    const { accent, ctx, w, h, dpr, R, cx, cy, body, dots } = v;
     const cl = Math.cos(s.lon * RAD);
     const sl = Math.sin(s.lon * RAD);
     const ct = Math.cos(s.tilt * RAD);
@@ -205,12 +205,14 @@ export default function Globe({ place, focusKey }) {
         const t = s.reduced ? 0.4 : (now / 2400) % 1;
         ctx.beginPath();
         ctx.arc(x, y, 4 + t * 12, 0, 7);
-        ctx.strokeStyle = `rgba(48,209,88,${(0.7 * (1 - t)).toFixed(2)})`;
+        ctx.strokeStyle = accent;
+        ctx.globalAlpha = 0.7 * (1 - t);
         ctx.stroke();
+        ctx.globalAlpha = 1;
       }
       ctx.beginPath();
       ctx.arc(x, y, on ? 4 : 3, 0, 7);
-      ctx.fillStyle = on ? '#30d158' : '#fff';
+      ctx.fillStyle = on ? accent : '#fff';
       ctx.fill();
       ctx.lineWidth = 2;
       ctx.strokeStyle = '#000';
