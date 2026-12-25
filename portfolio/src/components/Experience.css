@@ -69,13 +69,13 @@
   list-style: none;
 }
 
-/* The vertical track (line + glow) */
+/* The vertical track: a hairline that fills as you scroll */
 .experience__track {
   position: absolute;
   left: 50%;
   top: 0;
   bottom: 0;
-  width: 3px;
+  width: 1px;
   transform: translateX(-50%);
   z-index: 1;
 }
@@ -83,8 +83,7 @@
 .experience__track-line {
   width: 100%;
   height: 100%;
-  background: #1a1a1a;
-  border-radius: 3px;
+  background: var(--border-light);
 }
 
 /* Scroll-linked progress fill */
@@ -93,9 +92,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  background: linear-gradient(180deg, #0a84ff, #2997ff, #64b5ff);
-  border-radius: 3px;
-  filter: drop-shadow(0 0 10px rgba(41, 151, 255, 0.45));
+  background: var(--text-secondary);
   z-index: 2;
 }
 
@@ -107,15 +104,19 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #111;
-  border: 2px solid var(--accent);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent);
+  color: var(--text-primary);
   z-index: 3;
-  box-shadow: 0 0 16px rgba(41, 151, 255, 0.4);
   will-change: top;
+}
+
+/* The icon is drawn facing up and right; turn it to face the way it travels */
+.experience__track-icon svg {
+  transform: rotate(135deg);
 }
 
 /* Each timeline entry */
