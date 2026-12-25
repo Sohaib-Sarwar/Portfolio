@@ -4,7 +4,7 @@ The source of my portfolio site: experience, AI and full-stack products, client 
 
 **Live site:** https://sohaib-sarwar.vercel.app
 
-![Pobbo & Pals, one of the featured projects](portfolio/src/assets/projects/pobbo-and-pals.webp)
+![Pobbo & Pals, one of the featured projects](portfolio/src/assets/covers/pobbo-and-pals.webp)
 
 ## Featured products
 
@@ -19,12 +19,14 @@ Client work for US companies is under NDA, so the site shows only the stack and 
 
 ## Built with
 
-React 19, Vite 7, Framer Motion and plain CSS. Hosted on Vercel.
+React 19, Vite 7 and plain CSS, with no other runtime library. Hosted on Vercel.
 
 - All text lives in one file, `portfolio/src/data/portfolio.js`, so content changes never touch the components.
-- The build writes the finished page into the HTML with its CSS inline, so the first response is enough to paint, with or without JavaScript.
-- The globe and clock are drawn by hand, without a 3D library: 7,000 evenly spaced points and a 1 KB land mask, shaded by the real position of the sun. Turn the clock and the daylight moves.
-- Everything animated stops when it leaves the screen, and follows the visitor's reduced-motion setting.
+- The build writes the finished page into the HTML with its CSS inline, so the first response is enough to paint.
+- Fonts, logos and images are served by the site itself. The fonts are cut down to the characters in use, and the portrait comes in AVIF and WebP at three sizes.
+- The large words are drawn as font outlines that stretch only in their straight parts, so the strokes keep their thickness on every screen.
+- The globe and clock are drawn by hand, without a 3D library: 7,000 evenly spaced points and a 1 KB land mask, shaded by the real position of the sun.
+- Animation stops when it leaves the screen, and follows the visitor's reduced-motion setting.
 
 ## Run it
 
@@ -48,12 +50,29 @@ npm run dev
 
 ```
 portfolio/
-  src/data/        all site content and the tech icons
-  src/components/  one component and one stylesheet per section
-  src/lib/         shared time and frame loop
-  src/assets/      project images and logos
-  scripts/         pre-rendering and the globe's land mask
+  src/data/        all site content, letter outlines and the land mask
+  src/components/  one file per section
+  src/lib/         shared time, frame loop and portrait light
+  src/assets/      photos, covers, logos, badges and fonts
+  scripts/         pre-rendering and the generators for the letters and the globe
 ```
+
+`src/assets/photos/` holds two portraits. `front` is in use; `turned` is ready to replace it, see `src/components/Portrait.jsx`.
+
+## Versions
+
+`main` is the live site. Every design is kept on its own branch.
+
+| Branch | Design |
+|---|---|
+| `release/v1-original` | The first design |
+| `release/v2-glass` | Glass navigation bar, interactive clock and globe |
+| `release/v3-timeline` | Results-first experience, new clock, shorter cards on phones |
+| `release/v4-poster` | The current design |
+
+## Credits
+
+League Gothic, Mona Sans and Waterfall (SIL Open Font License), Material Icons (Apache 2.0), technology logos from Devicon (MIT).
 
 ## Contact
 
