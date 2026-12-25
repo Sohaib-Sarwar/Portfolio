@@ -78,10 +78,10 @@ export const products = [
     title: 'Vornex',
     logo: vornexLogo,
     line: 'Self-custody crypto wallet for sending money home',
-    about: 'Holds eight digital assets and keeps every key inside the phone. Fixed rules stop lookalike addresses before you pay. Built by a team of three, on public test networks.',
+    about: 'Brings Bitcoin, Ethereum, Tron, Solana, Base and BNB Chain into one Android wallet, with a Solidity escrow contract and Uniswap swaps. Designed and built solo, on public test networks.',
     facts: [
-      { value: '6', label: 'blockchain networks' },
-      { value: '65', label: 'automated tests passed' },
+      { value: '6', label: 'blockchains in one wallet' },
+      { value: '<3 s', label: 'to unlock, down from 15 s' },
     ],
     links: [
       { label: 'Website', url: 'https://vornex-wallet.vercel.app' },
