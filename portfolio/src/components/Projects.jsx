@@ -1,8 +1,5 @@
-import { motion } from 'framer-motion';
-import GitHubIcon from '@mui/icons-material/GitHub';
-import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import * as m from 'framer-motion/m';
+import { GitHubIcon, ArrowOutwardIcon, PlayArrowRoundedIcon, LockOutlinedIcon } from './icons';
 import { projects, workGroups, personalInfo } from '../data/portfolio';
 import { techIcons, invertedIcons } from '../data/techIcons';
 import './Projects.css';
@@ -17,9 +14,9 @@ const reveal = {
 };
 
 const LINK_ICON = {
-  repo: <GitHubIcon sx={{ fontSize: 16 }} />,
-  demo: <PlayArrowRoundedIcon sx={{ fontSize: 18 }} />,
-  live: <ArrowOutwardIcon sx={{ fontSize: 16 }} />,
+  repo: <GitHubIcon size={16} />,
+  demo: <PlayArrowRoundedIcon size={18} />,
+  live: <ArrowOutwardIcon size={16} />,
 };
 
 // "https://github.com/a/b" -> "github.com/a/b", so the URL itself is readable on the card
@@ -67,7 +64,7 @@ function Status({ project }) {
     <div className="pj-badges">
       {project.nda && (
         <span className="pj-badge">
-          <LockOutlinedIcon sx={{ fontSize: 12 }} />
+          <LockOutlinedIcon size={12} />
           NDA
         </span>
       )}
@@ -128,7 +125,7 @@ function Stack({ stack }) {
 /* Large tile: product screenshot beside the copy, alternating sides */
 function FeatureCard({ project, flip }) {
   return (
-    <motion.article className={`pj-feature${flip ? ' pj-feature--flip' : ''}`} {...reveal}>
+    <m.article className={`pj-feature${flip ? ' pj-feature--flip' : ''}`} {...reveal}>
       <a
         className="pj-feature__media"
         href={project.links[0]?.url}
@@ -147,7 +144,7 @@ function FeatureCard({ project, flip }) {
         <Stack stack={project.stack} />
         <Links title={project.title} links={project.links} showUrl />
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
@@ -155,7 +152,7 @@ function FeatureCard({ project, flip }) {
 function TileCard({ project }) {
   const { client } = project;
   return (
-    <motion.article className="pj-tile" {...reveal}>
+    <m.article className="pj-tile" {...reveal}>
       <Status project={project} />
       <Brand project={project} />
       {client && (
@@ -171,7 +168,7 @@ function TileCard({ project }) {
       <p className="pj-summary">{project.summary}</p>
       <Stack stack={project.stack} />
       <Links title={project.title} links={project.links} showUrl />
-    </motion.article>
+    </m.article>
   );
 }
 
@@ -201,11 +198,11 @@ export default function Projects() {
         <span className="pj-ambient__orb pj-ambient__orb--teal" />
       </div>
       <div className="container">
-        <motion.header className="pj-head" {...reveal}>
+        <m.header className="pj-head" {...reveal}>
           <h2 id="projects-title" className="pj-head__title">MY WORK</h2>
           <span className="pj-head__label">SHIPPED FOR CLIENTS &middot; BUILT IN THE OPEN</span>
           <span className="pj-head__italic">selected work.</span>
-        </motion.header>
+        </m.header>
 
         {workGroups.map((group) => {
           const items = projects.filter((p) => p.group === group.id);
@@ -228,9 +225,9 @@ export default function Projects() {
                 </div>
               )}
               {group.layout === 'row' && (
-                <motion.ul className="pj-rows" {...reveal}>
+                <m.ul className="pj-rows" {...reveal}>
                   {items.map((p) => <RowItem key={p.id} project={p} />)}
-                </motion.ul>
+                </m.ul>
               )}
             </div>
           );
@@ -238,9 +235,9 @@ export default function Projects() {
 
         <div className="pj-more">
           <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="pj-more__link">
-            <GitHubIcon sx={{ fontSize: 18 }} />
+            <GitHubIcon size={18} />
             github.com/Sohaib-Sarwar
-            <ArrowOutwardIcon sx={{ fontSize: 16 }} />
+            <ArrowOutwardIcon size={16} />
           </a>
         </div>
       </div>

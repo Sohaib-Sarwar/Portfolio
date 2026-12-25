@@ -1,7 +1,7 @@
-import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import { useInView, useScroll, useTransform } from 'framer-motion';
+import * as m from 'framer-motion/m';
 import { useRef } from 'react';
-import VerifiedIcon from '@mui/icons-material/Verified';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import { VerifiedIcon, EmojiEventsIcon } from './icons';
 import { skillsList, certifications } from '../data/portfolio';
 import './Skills.css';
 
@@ -56,7 +56,7 @@ function SpinningFlower() {
 
   return (
     <div ref={containerRef} className="skills__flower-wrap">
-      <motion.svg
+      <m.svg
         style={{ rotate }}
         className="skills__flower-svg"
         viewBox="0 0 400 400"
@@ -90,7 +90,7 @@ function SpinningFlower() {
             <stop offset="100%" stopColor="rgba(0,0,0,0)" />
           </radialGradient>
         </defs>
-      </motion.svg>
+      </m.svg>
     </div>
   );
 }
@@ -105,13 +105,13 @@ export default function Skills() {
     <section id="skills" className="skills" ref={ref}>
       {/* Hero with spinning SVG + center reveal */}
       <div className="skills__hero" ref={heroRef}>
-        <motion.div
+        <m.div
           className="skills__reveal-left"
           initial={{ x: 0 }}
           animate={heroInView ? { x: '-100%' } : {}}
           transition={{ duration: 1, ease: [0.76, 0, 0.24, 1], delay: 0.1 }}
         />
-        <motion.div
+        <m.div
           className="skills__reveal-right"
           initial={{ x: 0 }}
           animate={heroInView ? { x: '100%' } : {}}
@@ -119,7 +119,7 @@ export default function Skills() {
         />
         <div className="skills__hero-content">
           <SpinningFlower />
-          <motion.div
+          <m.div
             className="skills__hero-text"
             initial={{ opacity: 0, y: 30 }}
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
@@ -128,20 +128,20 @@ export default function Skills() {
             <h2 className="skills__hero-title">
               The Magic <span className="skills__hero-accent">Behind</span>
             </h2>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 
       {/* Skills pills with icons */}
       <div className="container">
-        <motion.div
+        <m.div
           className="skills__pills"
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ delay: 0.3, duration: 0.6 }}
         >
           {skillsList.map((skill, i) => (
-            <motion.div
+            <m.div
               key={skill}
               className="skills__pill"
               initial={{ opacity: 0, scale: 0.8 }}
@@ -158,24 +158,24 @@ export default function Skills() {
                 />
               )}
               <span>{skill}</span>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Certifications - enhanced cards */}
-        <motion.div
+        <m.div
           className="skills__certs"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.6, duration: 0.6 }}
         >
           <div className="skills__certs-header">
-            <EmojiEventsIcon sx={{ fontSize: 22, color: '#ffd700' }} />
+            <EmojiEventsIcon size={22} color="#ffd700" />
             <span className="skills__certs-label">CERTIFICATIONS</span>
           </div>
           <div className="skills__certs-grid">
             {certifications.map((cert) => (
-              <motion.a
+              <m.a
                 key={cert.url}
                 href={cert.url}
                 target="_blank"
@@ -185,16 +185,16 @@ export default function Skills() {
                 transition={{ duration: 0.25 }}
               >
                 <div className="skills__cert-badge">
-                  <VerifiedIcon sx={{ fontSize: 28, color: '#4285f4' }} />
+                  <VerifiedIcon size={28} color="#4285f4" />
                 </div>
                 <div className="skills__cert-info">
                   <span className="skills__cert-name">{cert.title} &mdash; {cert.issuer}</span>
                   <span className="skills__cert-issuer">Google Cloud</span>
                 </div>
-              </motion.a>
+              </m.a>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Red diagonal ribbon marquee */}

@@ -23,8 +23,8 @@ export default defineConfig([
       },
     },
     rules: {
-      // ESLint 9 core doesn't see JSX member usage like <motion.div>, so `motion` is exempt
-      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|motion$)' }],
+      // ESLint 9 core doesn't see JSX member usage like <m.div>, so `m` is exempt
+      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|m$)' }],
     },
   },
 ])

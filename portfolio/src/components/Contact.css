@@ -216,9 +216,14 @@
     justify-content: center;
     flex-wrap: wrap;
   }
+  .contact__social {
+    gap: 6px;
+  }
   .contact__social-link {
-    padding: 0 14px;
+    padding: 0 10px;
     flex: 1;
+    font-size: 0.8rem;
+    white-space: nowrap;
     justify-content: center;
   }
 }

@@ -1,6 +1,4 @@
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import GitHubIcon from '@mui/icons-material/GitHub';
-import EmailIcon from '@mui/icons-material/Email';
+import { LinkedInIcon, GitHubIcon, EmailIcon } from './icons';
 import { personalInfo } from '../data/portfolio';
 import './Footer.css';
 
@@ -33,13 +31,13 @@ export default function Footer() {
 
           <div className="footer__social">
             <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="footer__social-icon" aria-label="GitHub">
-              <GitHubIcon sx={{ fontSize: 17 }} />
+              <GitHubIcon size={17} />
             </a>
             <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="footer__social-icon" aria-label="LinkedIn">
-              <LinkedInIcon sx={{ fontSize: 17 }} />
+              <LinkedInIcon size={17} />
             </a>
             <a href={`mailto:${personalInfo.email}`} className="footer__social-icon" aria-label="Email">
-              <EmailIcon sx={{ fontSize: 17 }} />
+              <EmailIcon size={17} />
             </a>
           </div>
         </div>

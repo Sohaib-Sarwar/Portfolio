@@ -1,14 +1,17 @@
-import { motion, useInView } from 'framer-motion';
+import { useInView } from 'framer-motion';
+import * as m from 'framer-motion/m';
 import { useRef } from 'react';
-import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
-import TranslateIcon from '@mui/icons-material/Translate';
-import SportsCricketIcon from '@mui/icons-material/SportsCricket';
-import CodeIcon from '@mui/icons-material/Code';
-import GroupsIcon from '@mui/icons-material/Groups';
-import MenuBookIcon from '@mui/icons-material/MenuBook';
-import CloudQueueIcon from '@mui/icons-material/CloudQueue';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
-import ExploreIcon from '@mui/icons-material/Explore';
+import {
+  SportsEsportsIcon,
+  TranslateIcon,
+  SportsCricketIcon,
+  CodeIcon,
+  GroupsIcon,
+  MenuBookIcon,
+  CloudQueueIcon,
+  EmojiEventsIcon,
+  ExploreIcon,
+} from './icons';
 import { hobbies, languages } from '../data/portfolio';
 import './Extras.css';
 
@@ -36,7 +39,7 @@ export default function Extras() {
       </div>
 
       <div className="container">
-        <motion.div
+        <m.div
           className="extras__header"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -46,18 +49,18 @@ export default function Extras() {
           <h2 className="extras__title">
             MORE ABOUT <span className="extras__accent">ME</span>
           </h2>
-        </motion.div>
+        </m.div>
 
         <div className="extras__grid">
           {/* Hobbies card */}
-          <motion.div
+          <m.div
             className="extras__card"
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
             <div className="extras__card-top">
-              <SportsEsportsIcon sx={{ fontSize: 20, color: 'var(--accent)' }} />
+              <SportsEsportsIcon size={20} color="var(--accent)" />
               <h3 className="extras__card-title">Interests</h3>
             </div>
             <div className="extras__hobbies">
@@ -68,17 +71,17 @@ export default function Extras() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Languages card */}
-          <motion.div
+          <m.div
             className="extras__card"
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.35, duration: 0.6 }}
           >
             <div className="extras__card-top">
-              <TranslateIcon sx={{ fontSize: 20, color: 'var(--accent)' }} />
+              <TranslateIcon size={20} color="var(--accent)" />
               <h3 className="extras__card-title">Languages</h3>
             </div>
             <div className="extras__languages">
@@ -89,17 +92,17 @@ export default function Extras() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Exploring card */}
-          <motion.div
+          <m.div
             className="extras__card"
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.5, duration: 0.6 }}
           >
             <div className="extras__card-top">
-              <ExploreIcon sx={{ fontSize: 20, color: 'var(--accent)' }} />
+              <ExploreIcon size={20} color="var(--accent)" />
               <h3 className="extras__card-title">Currently Exploring</h3>
             </div>
             <div className="extras__exploring">
@@ -112,7 +115,7 @@ export default function Extras() {
             <p className="extras__explore-note">
               Open to remote, hybrid, and on-site opportunities in fintech, logistics, SaaS, and AI domains.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>
