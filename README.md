@@ -24,11 +24,11 @@
   <img src="https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel" alt="Deployed on Vercel" />
 </p>
 
-<a href="https://sohaib-sarwar.vercel.app"><img src="docs/images/tour.webp" alt="A scroll through the live portfolio, from the first screen to the contact form" width="900" /></a>
+<a href="https://www.sohaib-sarwar.me"><img src="docs/images/tour.webp" alt="A scroll through the live portfolio, from the first screen to the contact form" width="900" /></a>
 
 <sub>A scroll through the live site. Click it to open the real one.</sub>
 
-<p><a href="https://sohaib-sarwar.vercel.app"><strong>Live site</strong></a> · <a href="https://www.linkedin.com/in/muhammadsohaibsarwar/"><strong>LinkedIn</strong></a> · <a href="https://github.com/Sohaib-Sarwar"><strong>GitHub</strong></a></p>
+<p><a href="https://www.sohaib-sarwar.me"><strong>Live site</strong></a> · <a href="https://www.linkedin.com/in/muhammadsohaibsarwar/"><strong>LinkedIn</strong></a> · <a href="https://github.com/Sohaib-Sarwar"><strong>GitHub</strong></a></p>
 
 </div>
 
@@ -195,4 +195,4 @@ Devicon (MIT).
 
 ## Contact
 
-[Live site](https://sohaib-sarwar.vercel.app) · [LinkedIn](https://www.linkedin.com/in/muhammadsohaibsarwar/) · [GitHub](https://github.com/Sohaib-Sarwar)
+[Live site](https://www.sohaib-sarwar.me) · [LinkedIn](https://www.linkedin.com/in/muhammadsohaibsarwar/) · [GitHub](https://github.com/Sohaib-Sarwar)
